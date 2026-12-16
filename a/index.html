@@ -3,109 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Special Projects / Themed Excellence | Miniature world</title>
-  <meta name="description" content="A daylight coastal scale model of Rob Wingate's luxury construction and decorative finishing work. Special Projects / Themed Excellence. Sarasota, Florida." />
-  <meta name="theme-color" content="#f3eadc" />
+  <title>Special Projects / Themed Excellence | Black and gold pavilion</title>
+  <meta name="description" content="A museum-grade miniature remodel of Rob Wingate's luxury construction and decorative finishing work. Special Projects / Themed Excellence. Sarasota, Florida." />
+  <meta name="theme-color" content="#080a0e" />
   <link rel="icon" href="../shared/logo.png" type="image/png" />
   <link rel="apple-touch-icon" href="../shared/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/a.css" />
-  <link rel="preload" as="image" href="media/still-1600.webp" media="(min-width: 761px)" />
-  <link rel="preload" as="image" href="media/still-1280.webp" media="(max-width: 760px)" />
-  <link rel="preload" as="fetch" href="media/frames/d-00.bin" crossorigin="anonymous" media="(min-width: 761px)" />
-  <link rel="preload" as="fetch" href="media/frames/m-00.bin" crossorigin="anonymous" media="(max-width: 760px)" />
 </head>
-<body class="plain">
+<body class="pavilion">
   <script>
     (function () {
-      var b = document.body;
-      var wantPlain = /[?&]plain\b/.test(location.search);
-      try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) wantPlain = true; } catch (e) {}
-      var ok = false;
-      try { var c = document.createElement("canvas"); ok = !!c.getContext("webgl2"); } catch (e) {}
-      if (ok && !wantPlain) {
-        b.className = "booting";
-        setTimeout(function () { if (!window.__islandReady) { b.className = "plain"; } }, 15000);
-      }
+      if (/[?&](plain|list)\b/.test(location.search)) document.body.className = "plain";
     })();
   </script>
   <a class="skip" href="#content">Skip to content</a>
 
-  <header class="site-header fixed">
-    <a class="wordmark" href="./" aria-label="Special Projects, Themed Excellence">
-      <img src="../shared/logo.png" width="600" height="600" alt="Special Projects, Themed Excellence" />
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#theming">Theming</a>
-      <a href="#finishes">Finishes</a>
-      <a href="#craft">Craft</a>
-      <a href="../history/">History</a>
-      <a href="../fireplaces/">Fireplaces</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <div id="stage" class="stage" aria-hidden="true"></div>
-  <svg class="leaders" id="leaders" aria-hidden="true"></svg>
-  <div class="labels" id="labels" aria-label="Model hotspots">
-    <button type="button" class="hotspot" data-hotspot="theming">Theming</button>
-    <button type="button" class="hotspot" data-hotspot="plaster">Ornamental Plaster</button>
-    <button type="button" class="hotspot" data-hotspot="restoration">Restoration</button>
-    <button type="button" class="hotspot" data-hotspot="residential">Luxury Residential</button>
-    <button type="button" class="hotspot" data-hotspot="textures">Textures</button>
-  </div>
-
-  <div class="hero-copy" data-island-only>
-    <p class="kicker">Special Projects</p>
-    <h1>Themed Excellence</h1>
-    <p>We love what we do, and it shows.</p>
-  </div>
-
-  <div class="bottom-bar">
-    <p class="hint" data-island-only>
-      <span class="hint-text">drag to rotate, click a room</span>
-    </p>
-    <div class="alt-links">
-      <a href="?plain">Plain view</a>
-      <a href="../b/">Classic site</a>
+  <div id="stage" class="stage">
+    <div id="frame" class="frame">
+      <picture>
+        <source type="image/webp" srcset="media/pavilion-finished.webp" />
+        <img id="still" class="still" src="media/pavilion-finished.jpg" width="1280" height="720" alt="Completed black and gold open-roof architectural pavilion floating on dark water, with a marble fireplace, curved stair, Venetian plaster gallery, and timber hospitality lounge" />
+      </picture>
+      <video
+        id="intro"
+        class="intro"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        poster="media/pavilion-finished.jpg"
+        aria-label="Pavilion remodel timelapse"
+      >
+        <source src="media/pavilion-remodel-timelapse.mp4" type="video/mp4" />
+      </video>
+      <div id="overlay" class="overlay" hidden>
+        <svg id="leaders" class="leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="pills" class="pills"></div>
+        <div id="preview" class="preview" hidden></div>
+      </div>
     </div>
   </div>
 
-  <div class="loader" id="loader" role="status" aria-live="polite">
-    <div class="loader-ring" aria-hidden="true"></div>
-    <p>Loading the model</p>
-  </div>
-  <p class="progress" id="progress" aria-hidden="true"><span></span></p>
+  <header class="brandbar">
+    <a class="emblem" href="./" aria-label="Special Projects, Themed Excellence">
+      <img src="../shared/logo.png" width="600" height="600" alt="Special Projects, Themed Excellence" />
+      <span class="word">
+        <span class="sp">Special Projects</span>
+        <span class="te">Themed Excellence</span>
+      </span>
+    </a>
+  </header>
 
-  <div class="room-backdrop" id="room-backdrop" hidden></div>
-  <aside class="room-panel" id="room-panel" hidden aria-labelledby="room-title"></aside>
+  <div class="top-controls">
+    <button id="replay" class="glass" type="button">Replay Build</button>
+    <button id="sound" class="glass" type="button" aria-pressed="false">Sound On</button>
+  </div>
+
+  <button id="skip" class="glass skip-intro" type="button">Skip Intro</button>
+
+  <p id="prompt" class="prompt" hidden>Tap any room to explore</p>
+
+  <nav class="quiet-nav" aria-label="Other views">
+    <a href="../b/">Classic Site</a>
+    <a href="?plain">Plain View</a>
+  </nav>
+
+  <button id="contact-pill" class="pill contact-pill" type="button" data-room="contact">Contact</button>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Rooms"></nav>
+
+  <section id="sheet" class="sheet" data-state="closed" aria-hidden="true" role="dialog" aria-label="Room details" inert>
+    <button id="grab" class="grab" type="button" aria-label="Expand or shrink details" aria-expanded="false" aria-controls="sheet-body"><span></span></button>
+    <button class="close" type="button" data-act="close" aria-label="Close">&times;</button>
+    <div id="sheet-body" class="sheet-body"></div>
+  </section>
+
+  <audio id="ambient" src="media/pavilion-ambient.m4a" loop preload="auto"></audio>
 
   <div class="plain-hero" id="content">
     <p class="kicker">Special Projects / Themed Excellence</p>
     <h1>Walls that speak.</h1>
-    <p class="lede">Rob Wingate builds and finishes interiors for hospitality, luxury residential, and commercial clients on Florida's west coast. This is a flat view of the same work shown in the miniature model.</p>
-    <p><a class="btn" href="./">Open the 3D model</a> <a class="btn" href="../b/">Classic layout</a></p>
+    <p class="lede">Rob Wingate builds and finishes interiors for hospitality, luxury residential, and commercial clients on Florida's west coast. This is a flat view of the same work shown in the miniature pavilion.</p>
+    <p><a class="btn" href="./">Open the pavilion</a> <a class="btn" href="../b/">Classic layout</a></p>
   </div>
 
   <main class="below">
-    <section class="section" id="theming" data-gallery="theming">
+    <section class="section" id="hospitality" data-gallery="hospitality">
       <div class="section-inner split">
-        <a class="photo-frame photo-link" href="../photos/full/pier22-waterfront.webp" data-photo="pier22-waterfront" data-open-room="theming">
+        <a class="photo-frame photo-link" href="../photos/full/pier22-waterfront.webp" data-photo="pier22-waterfront">
           <img src="../photos/full/pier22-waterfront.webp" alt="Pier 22 in Bradenton, themed restaurant interior looking to the water" width="608" height="821" />
         </a>
         <div class="copy">
           <p class="kicker">Theming and Acoustics</p>
-          <h2>Themed environments</h2>
+          <h2>Themed Hospitality</h2>
           <p>Framing, insulation, Level 5 drywall, decorative stucco, and acoustic work for restaurants and showrooms. Recent theming includes Pier 22 in Bradenton, Michael's on East, Oceanview 300 in Clearwater, and South Beach Bar and Grill in Boca Grande.</p>
-          <p><button class="btn" type="button" data-open-room="theming">Open the room</button></p>
+          <p><button class="btn" type="button" data-open-room="hospitality">Open the room</button></p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="finishes" data-gallery="plaster">
+    <section class="section" id="finishes" data-gallery="finishes">
       <div class="section-inner">
         <p class="kicker">Signature finishes</p>
         <h2>It's all about the finishes.</h2>
@@ -118,24 +117,25 @@
           <a href="../photos/full/venetian-close.webp" data-photo="venetian-close"><img src="../photos/thumbs/venetian-close.webp" alt="Authentic Venetian plaster" /></a>
           <a href="../photos/full/liquid-marble-surface.webp" data-photo="liquid-marble-surface"><img src="../photos/thumbs/liquid-marble-surface.webp" alt="Liquid marble finish" /></a>
         </div>
+        <p><button class="btn" type="button" data-open-room="finishes">Venetian plaster and finishes</button></p>
       </div>
     </section>
 
-    <section class="section" id="craft" data-gallery="restoration">
+    <section class="section" id="fireplaces" data-gallery="fireplaces">
       <div class="section-inner split reverse">
-        <a class="photo-frame photo-link" href="../photos/full/mural-crew-scaffold.webp" data-photo="mural-crew-scaffold" data-open-room="plaster">
-          <img src="../photos/full/mural-crew-scaffold.webp" alt="Crew finishing the Evolution mural from a scaffold" width="608" height="1037" />
+        <a class="photo-frame photo-link" href="../photos/full/ornamental-fireplace.webp" data-photo="ornamental-fireplace">
+          <img src="../photos/full/ornamental-fireplace.webp" alt="Ornamental plaster at a St. Petersburg residence, fireplace wall" width="480" height="819" />
         </a>
         <div class="copy">
-          <p class="kicker">From structure to finish</p>
-          <h2>It's not how you start it's how you finish.</h2>
-          <p>Historical restoration at People's Bank and the F.W. Woolworth building in Clearwater. Level 5 drywall, metal framing, coffered ceilings, and ornamental plaster. Fourth-generation building, first to show up and last to leave.</p>
-          <p><button class="btn" type="button" data-open-room="restoration">Open restoration</button></p>
+          <p class="kicker">Monumental signatures</p>
+          <h2>Fireplaces and staircases</h2>
+          <p>In a luxury house they are the main monumental signatures of the project. Ornamental plastering, architectural detailing, and the railings that finish the volume.</p>
+          <p><button class="btn" type="button" data-open-room="fireplaces">Open fireplaces</button> <a class="btn" href="../fireplaces/">Fireplaces page</a></p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="about">
+    <section class="section" id="history" data-gallery="history">
       <div class="section-inner split">
         <a class="photo-frame photo-link" href="../photos/full/rob-longboat.webp" data-photo="rob-longboat">
           <img src="../photos/full/rob-longboat.webp" alt="Rob Wingate on a Longboat Key condo remodel in 2017" width="1280" height="720" />
@@ -150,7 +150,7 @@
             <li><b>2012</b><span>Robert Wingate and Associates, LLC formed. Later renamed Robert Wingate LLC.</span></li>
             <li><b>2026</b><span>SRQ Walls registered as a fictitious name. Work across Sarasota, the barrier islands, and Florida's west coast.</span></li>
           </ul>
-          <p><a href="../history/">Full project timeline</a> · <a href="../fireplaces/">Fireplaces and staircases</a></p>
+          <p><button class="btn" type="button" data-open-room="history">Open history</button> <a class="btn" href="../history/">Full project timeline</a></p>
         </div>
       </div>
     </section>
@@ -174,6 +174,6 @@
     <p><a href="../">All mockups</a> · <a href="../b/">Classic site</a> · <a href="../history/">History</a> · <a href="../fireplaces/">Fireplaces</a></p>
   </footer>
 
-  <script type="module" src="js/orbit.js"></script>
+  <script type="module" src="js/pavilion.js"></script>
 </body>
 </html>

@@ -26,8 +26,8 @@ Then open `http://localhost:8080/`.
 | Path | What it is |
 |---|---|
 | `/` | Chooser between the two mockups |
-| `/a/` | Direction A, flagship. Pre-rendered 3D miniature world (drag to rotate, click a room). Falls back to a still and a plain layout if WebGL2 is missing, after 15 seconds, with `?plain`, or if the user prefers reduced motion. |
-| `/b/` | Direction B. Flat black-and-gold editorial site. Also the "Classic site" link from A. |
+| `/a/` | Direction A, flagship. Black and gold miniature pavilion: an 8 second remodel intro, then the finished still with room callouts. Falls back to a plain HTML layout with `?plain` / `?list`. |
+| `/b/` | Direction B. Coastal editorial site. Also the "Classic site" link from A. |
 | `/history/` | Project timeline from Rob's published Our History page, with reserved photo slots for Atlantis, Apple HQ, and the Baseball Hall of Fame. |
 | `/fireplaces/` | Fireplaces and staircases as monumental signatures, using real SRQ Walls frames plus reserved artwork slots. |
 | `photos/` | Cropped WebP exports of Rob's photos |
@@ -37,18 +37,16 @@ Secondary names used in the site: Robert Wingate, SRQ Walls. Lead brand: Special
 
 The gold circular palm-and-W emblem is Rob's real mark, stored unaltered as `shared/logo.png` (header, footer, favicon) and `blender/textures/logo.png` (gold plaque on the plinth). The PNG is a 600x600 circle on baked black. Do not redraw it.
 
-## Drone fly-through slots
+## Media slots
 
-Real drone fly-through footage is planned later. The mockups already have slots. Drop in an MP4 and it plays muted, autoplay, loop, playsinline, with the still as poster. If the file is missing, the still stays.
-
-| Slot | File to add |
+| Slot | File |
 |---|---|
-| Direction B, full-bleed hero | `b/media/hero-flythrough.mp4` |
-| Direction A, Theming gallery | `a/media/flythrough-theming.mp4` |
-| Direction A, Ornamental Plaster gallery | `a/media/flythrough-plaster.mp4` |
-| Direction A, Restoration gallery | `a/media/flythrough-restoration.mp4` |
-| Direction A, Luxury Residential gallery | `a/media/flythrough-residential.mp4` |
-| Direction A, Textures gallery | `a/media/flythrough-textures.mp4` |
+| Direction A remodel intro (H.264 + AAC) | `a/media/pavilion-remodel-timelapse.mp4` |
+| Direction A finished still | `a/media/pavilion-finished.jpg` |
+| Direction A ambient loop (AAC copy of the intro music) | `a/media/pavilion-ambient.m4a` |
+| Direction B, full-bleed hero fly-through | `b/media/hero-flythrough.mp4` |
+
+Direction B's hero fly-through is still reserved. Drop in an MP4 and it plays muted, autoplay, loop, playsinline, with the still as poster.
 
 ## History and fireplaces artwork slots
 
@@ -64,28 +62,13 @@ Rob's project photography for the national marquee jobs and extra fireplace/stai
 | Staircase / railing artwork | `fireplaces/media/stair-01.webp`, `stair-02.webp` |
 | Tournament Players' Clubhouse @ Sawgrass | `fireplaces/media/sawgrass.webp` |
 
-## Re-render the miniature (Direction A)
+## Direction A pavilion
 
-Headless Blender 4.2, Cycles, CPU. From the repo root, with Blender on your PATH:
+`/a/` plays `a/media/pavilion-remodel-timelapse.mp4` on load (autoplay, muted, playsinline), then holds on `a/media/pavilion-finished.jpg`. Sound On unmutes the original AAC music, then loops `a/media/pavilion-ambient.m4a` (stream copy of that track). Replay Build restarts the intro. Skip Intro and `prefers-reduced-motion: reduce` go straight to the finished pavilion.
 
-```bash
-# 1. Recreate blender/maquette.blend (reads blender/textures/)
-blender --background --python blender/build_maquette.py
+Room logic lives in `a/js/rooms.js` and `a/js/pavilion.js`. No bundle step. GitHub Pages serves the modules as written.
 
-# 2. Orbit frames (default 60 at 1920x1080). Writes WebP to /tmp/sp-render/d and track.json
-blender --background blender/maquette.blend --python blender/render_orbit.py -- --frames 60 --samples 16 --out /tmp/sp-render
-
-# 3. Pack desktop 1920 and mobile 1280 .bin files, stills, manifest, track
-python3 blender/pack_frames.py --src /tmp/sp-render/d --track /tmp/sp-render/track.json
-```
-
-A four-frame composition check:
-
-```bash
-blender --background blender/maquette.blend --python blender/render_orbit.py -- --preview --out /tmp/sp-render
-```
-
-Playback is the Camper Island method: WebP frames packed into `.bin` files, decoded into a WebGL2 texture pool, drag to scrub the orbit. Desktop uses 1920x1080 frames; phones get a 1280x720 set. See [NolenM93/NolenM93.github.io `island/`](https://github.com/NolenM93/NolenM93.github.io/tree/main/island).
+`blender/` still holds an older maquette reference. You do not need Blender to run `/a/`.
 
 ## Copy rules used here
 
