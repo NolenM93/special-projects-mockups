@@ -5,8 +5,11 @@
 
 Options after -- :
   --frames N       orbit frame count (default 60)
-  --preview        4 frames, 640x360, 8 samples
+  --preview        4 frames, 960x540, 8 samples
   --samples N
+  --width N        desktop width (default 1920)
+  --height N       desktop height (default 1080)
+  --quality N      WebP quality 1-100 (default 92)
   --out DIR        output directory for frames (default /tmp/sp-render)
 """
 from __future__ import annotations
@@ -33,6 +36,9 @@ def parse_args():
     p.add_argument("--frames", type=int, default=60)
     p.add_argument("--preview", action="store_true")
     p.add_argument("--samples", type=int, default=0)
+    p.add_argument("--width", type=int, default=1920)
+    p.add_argument("--height", type=int, default=1080)
+    p.add_argument("--quality", type=int, default=92)
     p.add_argument("--out", default="/tmp/sp-render")
     return p.parse_args(argv)
 
@@ -57,13 +63,19 @@ def main():
         raise RuntimeError("OrbitPivot / camera missing; run build_maquette.py first")
 
     n = 4 if args.preview else args.frames
+    sc.cycles.filter_width = 1.0
+    sc.render.image_settings.file_format = "WEBP"
+    sc.render.image_settings.quality = max(1, min(100, args.quality))
     if args.preview:
         sc.render.resolution_x = 960
         sc.render.resolution_y = 540
         sc.cycles.samples = 8
         sc.cycles.use_denoising = True
-    elif args.samples:
-        sc.cycles.samples = args.samples
+    else:
+        sc.render.resolution_x = args.width
+        sc.render.resolution_y = args.height
+        if args.samples:
+            sc.cycles.samples = args.samples
 
     out = Path(args.out)
     frame_dir = out / ("preview" if args.preview else "d")

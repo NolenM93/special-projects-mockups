@@ -56,10 +56,10 @@ Headless Blender 4.2, Cycles, CPU. From the repo root, with Blender on your PATH
 # 1. Recreate blender/maquette.blend (reads blender/textures/)
 blender --background --python blender/build_maquette.py
 
-# 2. Orbit frames (default 60). Writes WebP to /tmp/sp-render/d and track.json
-blender --background blender/maquette.blend --python blender/render_orbit.py -- --frames 60 --samples 24 --out /tmp/sp-render
+# 2. Orbit frames (default 60 at 1920x1080). Writes WebP to /tmp/sp-render/d and track.json
+blender --background blender/maquette.blend --python blender/render_orbit.py -- --frames 60 --samples 16 --out /tmp/sp-render
 
-# 3. Pack .bin files, stills, a/media/manifest.js, a/js/track-data.js
+# 3. Pack desktop 1920 and mobile 1280 .bin files, stills, manifest, track
 python3 blender/pack_frames.py --src /tmp/sp-render/d --track /tmp/sp-render/track.json
 ```
 
@@ -69,7 +69,7 @@ A four-frame composition check:
 blender --background blender/maquette.blend --python blender/render_orbit.py -- --preview --out /tmp/sp-render
 ```
 
-Playback is the Camper Island method: WebP frames packed into `.bin` files, decoded into a small WebGL2 texture pool, drag to scrub the orbit. See [NolenM93/NolenM93.github.io `island/`](https://github.com/NolenM93/NolenM93.github.io/tree/main/island).
+Playback is the Camper Island method: WebP frames packed into `.bin` files, decoded into a WebGL2 texture pool, drag to scrub the orbit. Desktop uses 1920x1080 frames; phones get a 1280x720 set. See [NolenM93/NolenM93.github.io `island/`](https://github.com/NolenM93/NolenM93.github.io/tree/main/island).
 
 ## Copy rules used here
 
