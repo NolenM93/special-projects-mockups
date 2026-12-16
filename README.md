@@ -26,8 +26,8 @@ Then open `http://localhost:8080/`.
 | Path | What it is |
 |---|---|
 | `/` | Chooser between the two mockups |
-| `/a/` | Direction A, flagship. Pre-rendered 3D miniature world (drag to rotate, click a room). Falls back to a still and a plain layout if WebGL2 is missing, after 15 seconds, with `?plain`, or if the user prefers reduced motion. |
-| `/b/` | Direction B. Flat black-and-gold editorial site. Also the "Classic site" link from A. |
+| `/a/` | Direction A, flagship. Real-time Three.js coastal miniature (drag to rotate, pinch to zoom, tap a room). Falls back to a plain HTML layout if WebGL is missing, after 15 seconds, or with `?plain` / `?list`. |
+| `/b/` | Direction B. Coastal editorial site. Also the "Classic site" link from A. |
 | `/history/` | Project timeline from Rob's published Our History page, with reserved photo slots for Atlantis, Apple HQ, and the Baseball Hall of Fame. |
 | `/fireplaces/` | Fireplaces and staircases as monumental signatures, using real SRQ Walls frames plus reserved artwork slots. |
 | `photos/` | Cropped WebP exports of Rob's photos |
@@ -64,28 +64,18 @@ Rob's project photography for the national marquee jobs and extra fireplace/stai
 | Staircase / railing artwork | `fireplaces/media/stair-01.webp`, `stair-02.webp` |
 | Tournament Players' Clubhouse @ Sawgrass | `fireplaces/media/sawgrass.webp` |
 
-## Re-render the miniature (Direction A)
+## Rebuild the miniature (Direction A)
 
-Headless Blender 4.2, Cycles, CPU. From the repo root, with Blender on your PATH:
-
-```bash
-# 1. Recreate blender/maquette.blend (reads blender/textures/)
-blender --background --python blender/build_maquette.py
-
-# 2. Orbit frames (default 60 at 1920x1080). Writes WebP to /tmp/sp-render/d and track.json
-blender --background blender/maquette.blend --python blender/render_orbit.py -- --frames 60 --samples 16 --out /tmp/sp-render
-
-# 3. Pack desktop 1920 and mobile 1280 .bin files, stills, manifest, track
-python3 blender/pack_frames.py --src /tmp/sp-render/d --track /tmp/sp-render/track.json
-```
-
-A four-frame composition check:
+Direction A is a real-time Three.js scene. Source lives in `a/src/`. Bundle it with esbuild:
 
 ```bash
-blender --background blender/maquette.blend --python blender/render_orbit.py -- --preview --out /tmp/sp-render
+npm install
+npm run build:a
 ```
 
-Playback is the Camper Island method: WebP frames packed into `.bin` files, decoded into a WebGL2 texture pool, drag to scrub the orbit. Desktop uses 1920x1080 frames; phones get a 1280x720 set. See [NolenM93/NolenM93.github.io `island/`](https://github.com/NolenM93/NolenM93.github.io/tree/main/island).
+That writes `a/js/app.min.js` (Three.js 0.18x, ESM, es2020). GitHub Pages serves the bundled file. Renderer rules: render on demand, adaptive pixel ratio, Lambert materials, shadows off on phones.
+
+`blender/` still holds the old maquette and wall textures used as real photo maps on the pavilion walls. You do not need Blender to run `/a/`.
 
 ## Copy rules used here
 

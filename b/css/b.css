@@ -65,6 +65,20 @@
   display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px;
 }
 
+.hero .alt-nav .btn:not(.btn-solid) {
+  color: #f3eadc;
+  border-color: #e8d5a3;
+  background: rgba(28, 44, 52, 0.48);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+.hero .alt-nav .btn:not(.btn-solid):hover,
+.hero .alt-nav .btn:not(.btn-solid):focus-visible {
+  background: var(--gold-bright);
+  color: var(--ink);
+  border-color: var(--gold-bright);
+  text-shadow: none;
+}
+
 .hero .site-header {
   position: relative; z-index: 2;
   align-self: stretch;

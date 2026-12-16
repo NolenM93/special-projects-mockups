@@ -4,84 +4,82 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Special Projects / Themed Excellence | Miniature world</title>
-  <meta name="description" content="A daylight coastal scale model of Rob Wingate's luxury construction and decorative finishing work. Special Projects / Themed Excellence. Sarasota, Florida." />
+  <meta name="description" content="A real-time coastal miniature of Rob Wingate's luxury construction and decorative finishing work. Special Projects / Themed Excellence. Sarasota, Florida." />
   <meta name="theme-color" content="#f3eadc" />
   <link rel="icon" href="../shared/logo.png" type="image/png" />
   <link rel="apple-touch-icon" href="../shared/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/a.css" />
-  <link rel="preload" as="image" href="media/still-1600.webp" media="(min-width: 761px)" />
-  <link rel="preload" as="image" href="media/still-1280.webp" media="(max-width: 760px)" />
-  <link rel="preload" as="fetch" href="media/frames/d-00.bin" crossorigin="anonymous" media="(min-width: 761px)" />
-  <link rel="preload" as="fetch" href="media/frames/m-00.bin" crossorigin="anonymous" media="(max-width: 760px)" />
 </head>
 <body class="plain">
   <script>
     (function () {
       var b = document.body;
-      var wantPlain = /[?&]plain\b/.test(location.search);
-      try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) wantPlain = true; } catch (e) {}
+      var wantPlain = /[?&](plain|list)\b/.test(location.search);
       var ok = false;
-      try { var c = document.createElement("canvas"); ok = !!c.getContext("webgl2"); } catch (e) {}
+      try {
+        var c = document.createElement("canvas");
+        ok = !!(c.getContext("webgl2") || c.getContext("webgl"));
+      } catch (e) {}
       if (ok && !wantPlain) {
         b.className = "booting";
-        setTimeout(function () { if (!window.__islandReady) { b.className = "plain"; } }, 15000);
+        setTimeout(function () { if (!window.__islandReady) b.className = "plain"; }, 15000);
       }
     })();
   </script>
   <a class="skip" href="#content">Skip to content</a>
 
-  <header class="site-header fixed">
-    <a class="wordmark" href="./" aria-label="Special Projects, Themed Excellence">
-      <img src="../shared/logo.png" width="600" height="600" alt="Special Projects, Themed Excellence" />
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#theming">Theming</a>
-      <a href="#finishes">Finishes</a>
-      <a href="#craft">Craft</a>
-      <a href="../history/">History</a>
-      <a href="../fireplaces/">Fireplaces</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <div id="stage" class="stage" aria-hidden="true"></div>
+  <div id="labels" class="labels" aria-label="Showcase rooms"></div>
+
+  <header id="topbar" class="topbar">
+    <div class="brandrow">
+      <a class="wordmark" href="./" aria-label="Special Projects, Themed Excellence">
+        <img src="../shared/logo.png" width="600" height="600" alt="Special Projects, Themed Excellence" />
+      </a>
+      <div class="brand">
+        <span class="title">Special Projects</span>
+        <span class="badge">Themed Excellence</span>
+      </div>
+    </div>
+    <nav id="chips" class="chips" aria-label="Rooms and pages"></nav>
   </header>
 
-  <div id="stage" class="stage" aria-hidden="true"></div>
-  <svg class="leaders" id="leaders" aria-hidden="true"></svg>
-  <div class="labels" id="labels" aria-label="Model hotspots">
-    <button type="button" class="hotspot" data-hotspot="theming">Theming</button>
-    <button type="button" class="hotspot" data-hotspot="plaster">Ornamental Plaster</button>
-    <button type="button" class="hotspot" data-hotspot="restoration">Restoration</button>
-    <button type="button" class="hotspot" data-hotspot="residential">Luxury Residential</button>
-    <button type="button" class="hotspot" data-hotspot="textures">Textures</button>
-  </div>
-
-  <div class="hero-copy" data-island-only>
-    <p class="kicker">Special Projects</p>
-    <h1>Themed Excellence</h1>
-    <p>We love what we do, and it shows.</p>
-  </div>
-
-  <div class="bottom-bar">
-    <p class="hint" data-island-only>
-      <span class="hint-text">drag to rotate, click a room</span>
-    </p>
-    <div class="alt-links">
-      <a href="?plain">Plain view</a>
-      <a href="../b/">Classic site</a>
-    </div>
-  </div>
-
-  <div class="loader" id="loader" role="status" aria-live="polite">
+  <div id="loader" class="loader" role="status" aria-live="polite">
     <div class="loader-ring" aria-hidden="true"></div>
-    <p>Loading the model</p>
+    <p>Building the miniature</p>
   </div>
-  <p class="progress" id="progress" aria-hidden="true"><span></span></p>
 
-  <div class="room-backdrop" id="room-backdrop" hidden></div>
-  <aside class="room-panel" id="room-panel" hidden aria-labelledby="room-title"></aside>
+  <nav id="dock" class="dock" aria-label="Miniature controls">
+    <button class="dbtn" type="button" data-act="tour">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      <span>Tour</span>
+    </button>
+    <button class="dbtn" type="button" data-act="rooms">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Rooms</span>
+    </button>
+    <button class="dbtn" type="button" data-act="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z" fill="currentColor"/></svg>
+      <span>Reset</span>
+    </button>
+    <button class="dbtn" type="button" data-act="plain">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v12H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Plain</span>
+    </button>
+    <button class="dbtn" type="button" data-act="contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 13l8-5.5V18H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 5 8-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      <span>Contact</span>
+    </button>
+  </nav>
+
+  <section id="sheet" class="sheet" data-state="closed" aria-hidden="true" role="dialog" aria-label="Room details">
+    <div id="grab" class="grab" aria-label="Drag to resize"><span></span></div>
+    <button class="close" type="button" data-act="close" aria-label="Close">&times;</button>
+    <div id="sheet-body" class="sheet-body"></div>
+  </section>
 
   <div class="plain-hero" id="content">
     <p class="kicker">Special Projects / Themed Excellence</p>
@@ -105,7 +103,7 @@
       </div>
     </section>
 
-    <section class="section" id="finishes" data-gallery="plaster">
+    <section class="section" id="finishes" data-gallery="textures">
       <div class="section-inner">
         <p class="kicker">Signature finishes</p>
         <h2>It's all about the finishes.</h2>
@@ -174,6 +172,6 @@
     <p><a href="../">All mockups</a> · <a href="../b/">Classic site</a> · <a href="../history/">History</a> · <a href="../fireplaces/">Fireplaces</a></p>
   </footer>
 
-  <script type="module" src="js/orbit.js"></script>
+  <script type="module" src="js/app.min.js"></script>
 </body>
 </html>

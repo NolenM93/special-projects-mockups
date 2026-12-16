@@ -1,0 +1,37 @@
+{
+  "viewport": "Pixel 7 chrome-aware 412x743",
+  "cpuThrottle": 4,
+  "note": "Headless Chromium software GL (SwiftShader). Not a phone GPU.",
+  "idleRendersIn2s": 0,
+  "rest": {
+    "renders": 2,
+    "looping": false,
+    "restPR": 2,
+    "movePR": 1.25,
+    "drawCalls": 32,
+    "triangles": 3170,
+    "pixelRatio": 2,
+    "avgMs": 0,
+    "p95Ms": 0,
+    "lowEnd": true,
+    "shadows": false,
+    "labelOverlaps": 0
+  },
+  "move": {
+    "avgMs": 22.17333333334342,
+    "p95Ms": 14.79999999993015,
+    "frames": 36,
+    "renders": 38,
+    "looping": true,
+    "restPR": 2,
+    "movePR": 1.25,
+    "drawCalls": 31,
+    "triangles": 3138,
+    "pixelRatio": 1.25,
+    "lowEnd": true,
+    "shadows": false,
+    "labelOverlaps": 0
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}
