@@ -11,6 +11,10 @@ export function createUI({ pavilions, engine, labels, onWake }) {
   let current = null;
   let tourIdx = -1;
   let drag = null;
+  let ignoreGrabClick = false;
+  let lastOpener = document.querySelector("[data-act=rooms]");
+  sheet.inert = true;
+  grab.setAttribute("aria-expanded", "false");
 
   function wide() {
     return window.innerWidth >= 900;
@@ -40,13 +44,38 @@ export function createUI({ pavilions, engine, labels, onWake }) {
     onWake();
   }
 
+  function rememberOpener() {
+    const ae = document.activeElement;
+    if (ae && ae !== document.body && !sheet.contains(ae)) lastOpener = ae;
+  }
+
+  function canFocus(el) {
+    if (!el || !document.contains(el)) return false;
+    if (el.disabled) return false;
+    const style = window.getComputedStyle(el);
+    if (style.visibility === "hidden" || style.display === "none") return false;
+    if (el.getAttribute("aria-hidden") === "true") return false;
+    return true;
+  }
+
+  function restoreFocus() {
+    const fallback = document.querySelector("[data-act=rooms]");
+    const target = canFocus(lastOpener) ? lastOpener : fallback;
+    target?.focus();
+  }
+
   function setState(next) {
+    const wasClosed = state === "closed";
     state = next;
     sheet.dataset.state = next;
-    sheet.setAttribute("aria-hidden", next === "closed" ? "true" : "false");
-    body.classList.toggle("sheet-open", next !== "closed");
-    if (next === "closed") current = null;
+    const closed = next === "closed";
+    sheet.setAttribute("aria-hidden", closed ? "true" : "false");
+    sheet.inert = closed;
+    grab.setAttribute("aria-expanded", next === "full" ? "true" : "false");
+    body.classList.toggle("sheet-open", !closed);
+    if (closed) current = null;
     syncUiBox();
+    if (closed && !wasClosed) restoreFocus();
   }
 
   function fillRoom(room, touring) {
@@ -56,7 +85,7 @@ export function createUI({ pavilions, engine, labels, onWake }) {
           `<a href="${photoSrc(slug, "full", "../")}" data-photo="${slug}" class="photo-link"><img src="${photoSrc(slug, "thumb", "../")}" alt=""></a>`
       )
       .join("");
-    const tour =
+    const tourBar =
       touring
         ? `<div class="tourbar"><button type="button" class="btn" data-tour="prev">Prev</button><span>Room ${tourIdx + 1} of ${pavilions.length}</span><button type="button" class="btn primary" data-tour="next">${tourIdx === pavilions.length - 1 ? "Finish" : "Next"}</button></div>`
         : "";
@@ -68,7 +97,7 @@ export function createUI({ pavilions, engine, labels, onWake }) {
         </figure>`
       : "";
     sheetBody.innerHTML = `
-      ${tour}
+      ${tourBar}
       <p class="kicker">${room.kicker}</p>
       <h2 id="sheet-title">${room.label}</h2>
       <blockquote class="quote">${room.quote}</blockquote>
@@ -95,8 +124,8 @@ export function createUI({ pavilions, engine, labels, onWake }) {
     sheetBody.querySelectorAll("[data-tour]").forEach((el) => {
       el.addEventListener("click", () => {
         const dir = el.getAttribute("data-tour");
-        if (dir === "prev") tour(tourIdx - 1);
-        else tour(tourIdx + 1);
+        if (dir === "prev") stepTour(tourIdx - 1);
+        else stepTour(tourIdx + 1);
       });
     });
   }
@@ -144,6 +173,7 @@ export function createUI({ pavilions, engine, labels, onWake }) {
   function openRoom(id, fromScene) {
     const room = pavilions.find((r) => r.id === id);
     if (!room) return;
+    rememberOpener();
     if (tourIdx >= 0 && pavilions[tourIdx].id !== id) tourIdx = -1;
     current = id;
     fillRoom(room, tourIdx >= 0);
@@ -161,7 +191,7 @@ export function createUI({ pavilions, engine, labels, onWake }) {
     engine.goHome(false);
   }
 
-  function tour(i) {
+  function stepTour(i) {
     if (i < 0) return;
     if (i >= pavilions.length) {
       close();
@@ -197,8 +227,12 @@ export function createUI({ pavilions, engine, labels, onWake }) {
     const btn = e.target.closest("[data-act]");
     if (!btn) return;
     const act = btn.getAttribute("data-act");
-    if (act === "tour") tour(tourIdx < 0 ? 0 : tourIdx + 1);
+    if (act === "tour") {
+      rememberOpener();
+      stepTour(tourIdx < 0 ? 0 : tourIdx + 1);
+    }
     if (act === "rooms") {
+      rememberOpener();
       tourIdx = -1;
       current = "list";
       fillList();
@@ -207,6 +241,7 @@ export function createUI({ pavilions, engine, labels, onWake }) {
     if (act === "home") close();
     if (act === "plain") location.href = "?plain";
     if (act === "contact") {
+      rememberOpener();
       tourIdx = -1;
       current = "contact";
       fillContact();
@@ -232,18 +267,26 @@ export function createUI({ pavilions, engine, labels, onWake }) {
     const dy = parseFloat(sheet.style.getPropertyValue("--dy") || "0");
     sheet.classList.remove("drag");
     sheet.style.setProperty("--dy", "0px");
-    if (!drag.moved) {
-      setState(state === "full" ? "half" : state === "half" ? "full" : "half");
-    } else if (dy > 80) {
-      if (state === "full") setState("half");
-      else close();
-    } else if (dy < -80) {
-      setState("full");
+    if (drag.moved) {
+      ignoreGrabClick = true;
+      if (dy > 80) {
+        if (state === "full") setState("half");
+        else close();
+      } else if (dy < -80) {
+        setState("full");
+      }
     }
     drag = null;
   }
   grab.addEventListener("pointerup", endDrag);
   grab.addEventListener("pointercancel", endDrag);
+  grab.addEventListener("click", () => {
+    if (ignoreGrabClick) {
+      ignoreGrabClick = false;
+      return;
+    }
+    setState(state === "full" ? "half" : "full");
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && state !== "closed") close();
@@ -254,7 +297,7 @@ export function createUI({ pavilions, engine, labels, onWake }) {
   return {
     openRoom,
     close,
-    tour,
+    tour: stepTour,
     setState,
     state: () => state,
     current: () => current,

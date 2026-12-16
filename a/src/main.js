@@ -118,12 +118,28 @@ async function boot() {
   body.className = "ready";
   document.getElementById("loader")?.setAttribute("hidden", "");
 
-  if (!reduced && !navigator.webdriver) {
-    setTimeout(() => {
-      engine.nudgeTheta(0.55);
-      setTimeout(() => engine.goHome(false), 900);
-    }, 600);
+  const hash = location.hash.replace("#", "");
+  const deepLink = hash && pavilionList().some((r) => r.id === hash);
+  const teaserTimers = [];
+  function cancelTeaser() {
+    while (teaserTimers.length) clearTimeout(teaserTimers.pop());
   }
+  if (!reduced && !navigator.webdriver && !deepLink) {
+    teaserTimers.push(
+      setTimeout(() => {
+        engine.nudgeTheta(0.55);
+        teaserTimers.push(setTimeout(() => engine.goHome(false), 900));
+      }, 600)
+    );
+  }
+  ["pointerdown", "wheel", "keydown", "touchstart"].forEach((ev) => {
+    window.addEventListener(ev, cancelTeaser, { passive: true });
+  });
+  const openRoom = ui.openRoom.bind(ui);
+  ui.openRoom = (id, fromScene) => {
+    cancelTeaser();
+    openRoom(id, fromScene);
+  };
 
   window.addEventListener("resize", () => {
     engine.resize();
@@ -140,8 +156,7 @@ async function boot() {
     body.className = "plain";
   });
 
-  const hash = location.hash.replace("#", "");
-  if (hash && pavilionList().some((r) => r.id === hash)) {
+  if (deepLink) {
     setTimeout(() => ui.openRoom(hash), 50);
   }
 
@@ -174,6 +189,9 @@ async function boot() {
     },
     openRoom(id) {
       ui.openRoom(id);
+    },
+    tour(i) {
+      ui.tour(i);
     },
     closeSheet() {
       ui.close();
@@ -223,10 +241,22 @@ function wirePlainGalleries() {
   });
   document.querySelectorAll("[data-open-room]").forEach((el) => {
     el.addEventListener("click", (e) => {
+      if (el.hasAttribute("data-photo")) return;
       e.preventDefault();
       const id = el.getAttribute("data-open-room");
-      if (window.SP3D?.openRoom && body.classList.contains("ready")) window.SP3D.openRoom(id);
-      else location.hash = id;
+      if (window.SP3D?.openRoom && window.SP3D.mode === "gl" && body.classList.contains("ready")) {
+        window.SP3D.openRoom(id);
+        return;
+      }
+      const room = ROOMS.find((r) => r.id === id);
+      if (room?.photos?.length) {
+        openLightbox(room.photos, room.photos[0], {
+          rootRel: "../",
+          video: room.video,
+          videoLabel: room.videoLabel,
+          opener: el,
+        });
+      }
     });
   });
 }

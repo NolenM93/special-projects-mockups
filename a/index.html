@@ -75,8 +75,8 @@
     </button>
   </nav>
 
-  <section id="sheet" class="sheet" data-state="closed" aria-hidden="true" role="dialog" aria-label="Room details">
-    <div id="grab" class="grab" aria-label="Drag to resize"><span></span></div>
+  <section id="sheet" class="sheet" data-state="closed" aria-hidden="true" role="dialog" aria-label="Room details" inert>
+    <button id="grab" class="grab" type="button" aria-label="Expand or shrink details" aria-expanded="false" aria-controls="sheet-body"><span></span></button>
     <button class="close" type="button" data-act="close" aria-label="Close">&times;</button>
     <div id="sheet-body" class="sheet-body"></div>
   </section>

@@ -46,17 +46,36 @@ test.describe("Direction A real-time miniature", () => {
     const move = await page.evaluate(() => window.SP3D.sampleMove(36));
     await shot(page, "pixel7-rotated.png");
 
+    const sheetInertClosed = await page.evaluate(() => document.getElementById("sheet").inert);
+    expect(sheetInertClosed).toBe(true);
+
     await page.evaluate(() => window.SP3D.openRoom("residential"));
     await page.waitForTimeout(1100);
     await shot(page, "pixel7-room-half.png");
+
+    const halfReachable = await page.evaluate(() => {
+      const bodyEl = document.getElementById("sheet-body");
+      const last = bodyEl.lastElementChild;
+      bodyEl.scrollTop = bodyEl.scrollHeight;
+      const r = last.getBoundingClientRect();
+      return r.bottom <= window.innerHeight + 4;
+    });
+    expect(halfReachable).toBe(true);
 
     await page.evaluate(() => window.SP3D.sheet("full"));
     await page.waitForTimeout(400);
     await shot(page, "pixel7-sheet-full.png");
 
+    await page.evaluate(() => window.SP3D.tour(0));
+    await page.waitForTimeout(500);
+    await page.locator('[data-tour="next"]').click();
+    await page.waitForTimeout(500);
+
     await page.goto("/a/?plain", { waitUntil: "networkidle" });
     await page.waitForTimeout(300);
     await shot(page, "pixel7-plain.png");
+    await page.getByRole("button", { name: "Open restoration" }).click();
+    await expect(page.locator(".lb")).toBeVisible();
 
     const report = {
       viewport: "Pixel 7 chrome-aware 412x743",

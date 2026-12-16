@@ -10,6 +10,9 @@ export function createLabels(root, camera, anchors) {
     btn.type = "button";
     btn.className = "pin";
     btn.dataset.id = a.id;
+    btn.setAttribute("aria-label", a.label);
+    btn.tabIndex = -1;
+    btn.setAttribute("aria-hidden", "true");
     btn.innerHTML = `<span class="dot" style="--c:${a.color}"></span><span class="nm">${a.label}</span>`;
     btn.style.background = "";
     root.appendChild(btn);
@@ -19,7 +22,10 @@ export function createLabels(root, camera, anchors) {
   function measure() {
     size.clear();
     els.forEach((el, id) => {
+      const compact = el.classList.contains("compact");
+      if (compact) el.classList.remove("compact");
       size.set(id, { w: el.offsetWidth || 120, h: el.offsetHeight || 24 });
+      if (compact) el.classList.add("compact");
     });
   }
 
@@ -108,6 +114,8 @@ export function createLabels(root, camera, anchors) {
         el.className = `pin ${cls}`.trim();
         el.dataset.cls = cls;
       }
+      el.tabIndex = hide ? -1 : 0;
+      el.setAttribute("aria-hidden", hide ? "true" : "false");
     });
     return lastOverlaps;
   }

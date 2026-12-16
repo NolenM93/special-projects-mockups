@@ -173,12 +173,15 @@ body.ready {
   display: flex;
   flex-direction: column;
   height: min(88dvh, 760px);
+  max-height: min(88dvh, 760px);
   transform: translateY(calc(100% + var(--dy, 0px)));
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   padding-bottom: var(--sab);
 }
 .sheet[data-state="half"] {
-  transform: translateY(calc(min(88dvh, 760px) - 46dvh + var(--dy, 0px)));
+  height: min(46dvh, 420px);
+  max-height: min(46dvh, 420px);
+  transform: translateY(var(--dy, 0px));
 }
 .sheet[data-state="full"] {
   transform: translateY(var(--dy, 0px));
@@ -186,11 +189,15 @@ body.ready {
 .sheet.drag { transition: none; }
 .grab {
   height: 30px;
+  width: 100%;
+  border: 0;
+  background: transparent;
   display: grid;
   place-items: center;
   cursor: grab;
   touch-action: none;
   flex: 0 0 auto;
+  color: inherit;
 }
 .grab span {
   width: 44px;
@@ -213,6 +220,8 @@ body.ready {
   cursor: pointer;
 }
 .sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   padding: 0 18px 24px;
   overscroll-behavior: contain;
@@ -303,10 +312,23 @@ body.ready .loader { display: none; }
   box-shadow: inset 0 0 0 3px #fff;
   flex: 0 0 auto;
 }
-.pin.compact { padding: 0; background: none; box-shadow: none; }
-.pin.compact .nm { display: none; }
+.pin.compact { padding: 0; background: none; box-shadow: none; position: absolute; }
+.pin.compact .nm {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .pin.sel { background: var(--ink); color: var(--bg); z-index: 2; }
-.off { opacity: 0 !important; pointer-events: none !important; }
+.pin.off {
+  visibility: hidden;
+  pointer-events: none;
+}
 
 body.plain .stage,
 body.plain .labels,
@@ -335,7 +357,11 @@ body.ready .plain-hero { display: none; }
     transform: translateX(130%);
   }
   .sheet[data-state="half"],
-  .sheet[data-state="full"] { transform: none; }
+  .sheet[data-state="full"] {
+    transform: none;
+    height: min(72vh, 680px);
+    max-height: min(72vh, 680px);
+  }
   .dock {
     left: 50%;
     right: auto;
