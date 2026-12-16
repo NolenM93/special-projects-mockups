@@ -47,12 +47,12 @@ function boot() {
   const SET = phone ? MANIFEST.m : MANIFEST.d;
   const FW = SET.w;
   const FH = SET.h;
-  const POOL = phone ? 14 : 24;
-  const AHEAD = phone ? 16 : 28;
-  const BEHIND = phone ? 8 : 14;
-  const MAXDEC = phone ? 4 : 6;
-  const MAXV = phone ? 120 : 160;
-  const PACK_WORKERS = phone ? 2 : 3;
+  const POOL = phone ? 10 : 14;
+  const AHEAD = phone ? 16 : 18;
+  const BEHIND = phone ? 6 : 8;
+  const MAXDEC = phone ? 3 : 4;
+  const MAXV = phone ? 90 : 110;
+  const PACK_WORKERS = 2;
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -184,30 +184,37 @@ function boot() {
       }
     }
   }
+  async function ingestPack(pk) {
+    try {
+      const buf = await (await fget(pk.u)).arrayBuffer();
+      let off = 0;
+      for (let k = 0; k < pk.len.length; k++) {
+        blobs[pk.first + k] = new Blob([buf.slice(off, off + pk.len[k])], { type: "image/webp" });
+        off += pk.len[k];
+      }
+    } catch (e) {
+      console.warn("pack failed", pk.u);
+    }
+    packsDone++;
+    while (loadedMax + 1 < N && blobs[loadedMax + 1]) loadedMax++;
+    if (blobs.every(Boolean)) loadedMax = LAST;
+    if (progress) {
+      const total = SET.packs.length || 1;
+      progress.firstElementChild.textContent = `Loading the model ${Math.round((packsDone / total) * 100)}%`;
+      progress.classList.toggle("done", SET.packs.length === 0 || packsDone >= SET.packs.length);
+    }
+  }
   async function loadPacks() {
     const packs = SET.packs;
-    let next = 0;
+    if (!packs.length) return;
+    // First pack with the still so the spin can start from the home angle.
+    await ingestPack(packs[0]);
+    dirty = true;
+    let next = 1;
     const worker = async () => {
       while (next < packs.length) {
         const pk = packs[next++];
-        try {
-          const buf = await (await fget(pk.u)).arrayBuffer();
-          let off = 0;
-          for (let k = 0; k < pk.len.length; k++) {
-            blobs[pk.first + k] = new Blob([buf.slice(off, off + pk.len[k])], { type: "image/webp" });
-            off += pk.len[k];
-          }
-        } catch (e) {
-          console.warn("pack failed", pk.u);
-        }
-        packsDone++;
-        while (loadedMax + 1 < N && blobs[loadedMax + 1]) loadedMax++;
-        if (blobs.every(Boolean)) loadedMax = LAST;
-        if (progress) {
-          const total = packs.length || 1;
-          progress.firstElementChild.textContent = `Loading the model ${Math.round((packsDone / total) * 100)}%`;
-          progress.classList.toggle("done", packs.length === 0 || packsDone >= packs.length);
-        }
+        await ingestPack(pk);
       }
     };
     await Promise.all(Array.from({ length: PACK_WORKERS }, () => worker()));
@@ -277,12 +284,9 @@ function boot() {
   }
   function pickDrawable(p) {
     const { a, b, f } = pairAt(p);
-    const blend = !dragging && Math.abs(vel) < 14 && f > 0.03 && f < 0.97;
-    if (blend && hasFrame(a) && hasFrame(b)) return { a, b, mix: f, shown: wrap(p) };
-    const prefer = f < 0.5 ? a : b;
-    const other = prefer === a ? b : a;
-    if (hasFrame(prefer)) return { a: prefer, b: prefer, mix: 0, shown: prefer };
-    if (hasFrame(other)) return { a: other, b: other, mix: 0, shown: other };
+    if (hasFrame(a) && hasFrame(b) && a !== b) return { a, b, mix: f, shown: wrap(p) };
+    if (hasFrame(a)) return { a, b: a, mix: 0, shown: a };
+    if (hasFrame(b)) return { a: b, b: b, mix: 0, shown: b };
     return null;
   }
 
@@ -298,7 +302,7 @@ function boot() {
     bm.close();
     stillReady = true;
     dirty = true;
-    if (!phone && MANIFEST.stillHi && MANIFEST.stillHi !== SET.still) {
+    if (!phone && MANIFEST.stillHi && MANIFEST.stillHi !== SET.still && canvas.width > 1600) {
       fetchBitmap(MANIFEST.stillHi)
         .then((hi) => {
           const t = texFromBitmap(hi);
@@ -324,7 +328,7 @@ function boot() {
   let W = innerWidth;
   let H = innerHeight;
   const tall = () => W / H < 0.9;
-  const PADZ = 0.92;
+  const PADZ = 0.975;
 
   function visible() {
     const va = W / H;
@@ -639,7 +643,8 @@ function boot() {
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, sb.t);
       mix = pick.mix;
-      sharpF = dragging || Math.abs(vel) > 8 ? 0 : 0.22;
+      // Unsharp at rest for retina. Skip it while spinning so the larger backing store stays at 60fps.
+      sharpF = dragging || Math.abs(vel) > 12 ? 0 : 0.3;
     } else {
       shownPos = pos;
       gl.activeTexture(gl.TEXTURE0);
@@ -653,7 +658,7 @@ function boot() {
     gl.uniform1f(U.uStillMix, effStill);
     gl.uniform1f(U.uFade, tall() ? 0.14 : 0);
     gl.uniform1f(U.uSharpF, sharpF);
-    gl.uniform1f(U.uSharpS, 0.1);
+    gl.uniform1f(U.uSharpS, 0.12);
     gl.uniform2f(U.uC, e.cx, e.cy);
     gl.uniform2f(U.uS, e.sx, e.sy);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -663,14 +668,8 @@ function boot() {
     W = innerWidth;
     H = innerHeight;
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    // Cap backing store so we do not upscale far past the texture, but keep CSS aspect.
-    let cw = Math.round(W * dpr);
-    let ch = Math.round(H * dpr);
-    const maxW = Math.round((FW / PADZ) * 1.2);
-    const maxH = Math.round((FH / PADZ) * 1.2);
-    const s = Math.min(1, maxW / Math.max(cw, 1), maxH / Math.max(ch, 1));
-    cw = Math.max(1, Math.round(cw * s));
-    ch = Math.max(1, Math.round(ch * s));
+    const cw = Math.round(W * dpr);
+    const ch = Math.round(H * dpr);
     if (canvas.width !== cw || canvas.height !== ch) {
       canvas.width = cw;
       canvas.height = ch;
@@ -717,32 +716,27 @@ function boot() {
     }
     while (target - pos > N / 2) target -= N;
     while (pos - target > N / 2) target += N;
-    if (dragging) {
+    let delta = target - pos;
+    if (Math.abs(delta) > 0.002) {
+      delta *= dragging ? damp(28, dt) : damp(16, dt);
+      const mx = MAXV * dt;
+      delta = clamp(delta, -mx, mx);
+      let cand = pos + delta;
+      let ok = false;
+      for (const f of [1, 0.6, 0.3]) {
+        cand = pos + delta * f;
+        if (showable(cand)) {
+          ok = true;
+          break;
+        }
+      }
+      if (ok) {
+        pos = cand;
+        dirty = true;
+      } else perf.holds++;
+    } else if (pos !== target && showable(target)) {
       pos = target;
       dirty = true;
-    } else {
-      let delta = target - pos;
-      if (Math.abs(delta) > 0.002) {
-        delta *= damp(22, dt);
-        const mx = MAXV * dt;
-        delta = clamp(delta, -mx, mx);
-        let cand = pos + delta;
-        let ok = false;
-        for (const f of [1, 0.6, 0.3]) {
-          cand = pos + delta * f;
-          if (showable(cand)) {
-            ok = true;
-            break;
-          }
-        }
-        if (ok) {
-          pos = cand;
-          dirty = true;
-        } else perf.holds++;
-      } else if (pos !== target && showable(target)) {
-        pos = target;
-        dirty = true;
-      }
     }
     pos = wrap(pos);
     const dirn = vel !== 0 ? Math.sign(vel) : Math.sign(target - pos);
