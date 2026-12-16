@@ -278,16 +278,11 @@ function boot() {
   function pickDrawable(p) {
     const { a, b, f } = pairAt(p);
     const blend = !dragging && Math.abs(vel) < 14 && f > 0.03 && f < 0.97;
-    if (blend && hasFrame(a) && hasFrame(b)) return { a, b, mix: f };
+    if (blend && hasFrame(a) && hasFrame(b)) return { a, b, mix: f, shown: wrap(p) };
     const prefer = f < 0.5 ? a : b;
     const other = prefer === a ? b : a;
-    if (hasFrame(prefer)) return { a: prefer, b: prefer, mix: 0 };
-    if (hasFrame(other)) return { a: other, b: other, mix: 0 };
-    const c = Math.round(wrap(p));
-    for (let d = 1; d <= 10; d++) {
-      if (hasFrame(c + d)) return { a: wrap(c + d), b: wrap(c + d), mix: 0 };
-      if (hasFrame(c - d)) return { a: wrap(c - d), b: wrap(c - d), mix: 0 };
-    }
+    if (hasFrame(prefer)) return { a: prefer, b: prefer, mix: 0, shown: prefer };
+    if (hasFrame(other)) return { a: other, b: other, mix: 0, shown: other };
     return null;
   }
 
@@ -323,6 +318,7 @@ function boot() {
   let lastInteract = performance.now();
   const view = { cx: 0.5, cy: 0.5, z: 1 };
   let dirty = true;
+  let shownPos = 0;
   let busy = false;
   let userActed = false;
   let W = innerWidth;
@@ -389,7 +385,7 @@ function boot() {
     el.addEventListener("mouseleave", () => el.classList.remove("is-hot"));
     el.addEventListener("focus", touch);
   });
-  function spotPos(id, p = pos) {
+  function spotPos(id, p = shownPos) {
     const t = TRACK.hotspots[id];
     if (!t) return { p: [0.5, 0.5], vis: false };
     const { a, b, f, q } = pairAt(p);
@@ -563,6 +559,7 @@ function boot() {
     const fromLabel = down.fromLabel;
     down = null;
     dragging = false;
+    dirty = true;
     if (performance.now() - lastT > 90) vel = 0;
     vel = clamp(vel, -150, 150);
     touch();
@@ -632,6 +629,7 @@ function boot() {
     if (effStill < 0.999) {
       const pick = pickDrawable(pos);
       if (!pick) return false;
+      shownPos = pick.shown;
       const sa = slotFor(pick.a, pick.b, true);
       if (!sa) return false;
       const sb = pick.mix > 0.001 ? slotFor(pick.b, pick.a, true) : sa;
@@ -643,6 +641,7 @@ function boot() {
       mix = pick.mix;
       sharpF = dragging || Math.abs(vel) > 8 ? 0 : 0.22;
     } else {
+      shownPos = pos;
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, blank);
       gl.activeTexture(gl.TEXTURE1);
@@ -748,14 +747,6 @@ function boot() {
     pos = wrap(pos);
     const dirn = vel !== 0 ? Math.sign(vel) : Math.sign(target - pos);
     manageBitmaps(pos, dirn || 1);
-    const nxt = Math.round(pos) + (dirn || 1);
-    for (const k of [0, 1, 2, 3, 4]) {
-      const i = wrap(nxt + (dirn || 1) * k);
-      if (bitmaps[i] && !poolHas(i)) {
-        slotFor(i, Math.round(wrap(pos)), false);
-        break;
-      }
-    }
     const qNow = wrap(pos);
     const wantStill = !userActed && !dragging && !busy && qNow < 0.8;
     const canLeave = showable(pos) || sm < 1;
@@ -780,8 +771,7 @@ function boot() {
       }
     }
     const restOnly = !dragging && !tweens.length && Math.abs(pos - target) < 0.01 && sm >= 0.999;
-    if (restOnly && (skip++ & 1)) return;
-    if (dirty && stillReady) {
+    if (!(restOnly && (skip++ & 1)) && dirty && stillReady) {
       const t0 = performance.now();
       if (render()) {
         if (!dragging || frameNo % 2 === 0) updateLabels();
@@ -792,6 +782,15 @@ function boot() {
           ready = true;
           onReady();
         }
+      }
+    }
+    // After the required frame has used the upload budget, fill leftover slots.
+    const nxt = Math.round(pos) + (dirn || 1);
+    for (const k of [0, 1, 2, 3, 4]) {
+      const i = wrap(nxt + (dirn || 1) * k);
+      if (bitmaps[i] && !poolHas(i)) {
+        slotFor(i, Math.round(wrap(pos)), false);
+        break;
       }
     }
   }
