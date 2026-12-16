@@ -18,10 +18,9 @@ A_MEDIA = ROOT / "a" / "media"
 A_JS = ROOT / "a" / "js"
 
 
-def pack_set(frames, dest_dir, prefix, first_name):
+def pack_set(frames, dest_dir, prefix, first_name, chunk=6):
     dest_dir.mkdir(parents=True, exist_ok=True)
     packs = []
-    chunk = 12
     for i in range(0, len(frames), chunk):
         group = frames[i : i + chunk]
         lengths = []
@@ -78,7 +77,7 @@ def write_track_js(track: dict, dest: Path):
 
 def write_manifest(d_meta, m_meta, dest: Path):
     manifest = {
-        "stillHi": d_meta["still"],
+        "stillHi": d_meta.get("stillHi") or d_meta["still"],
         "d": {
             "w": d_meta["w"],
             "h": d_meta["h"],
@@ -108,7 +107,11 @@ def main():
     p.add_argument("--mobile-width", type=int, default=1280)
     p.add_argument("--mobile-height", type=int, default=720)
     p.add_argument("--mobile-quality", type=int, default=80)
+    p.add_argument("--chunk", type=int, default=6)
+    p.add_argument("--still-hi", default="")
     args = p.parse_args()
+    if args.chunk < 1:
+        raise SystemExit("--chunk must be a positive integer")
 
     src = Path(args.src)
     frames = sorted(src.glob("frame_*.webp"))
@@ -121,8 +124,35 @@ def main():
         shutil.rmtree(frames_dir)
     frames_dir.mkdir(parents=True)
 
-    d_packs, d_still = pack_set(frames, frames_dir, "d", "still-1920.webp")
+    d_packs, d_still_hi = pack_set(frames, frames_dir, "d", "still-1920.webp", chunk=args.chunk)
     shutil.copy2(frames[0], A_MEDIA / "still-1920.webp")
+    still_1600 = A_MEDIA / "still-1600.webp"
+    subprocess.check_call(
+        [
+            "cwebp",
+            "-quiet",
+            "-q",
+            "90",
+            "-m",
+            "6",
+            "-sharp_yuv",
+            "-resize",
+            "1600",
+            "900",
+            str(frames[0]),
+            "-o",
+            str(still_1600),
+        ]
+    )
+    d_still = "media/still-1600.webp"
+    still_hi = args.still_hi or d_still_hi
+    if args.still_hi:
+        src_hi = Path(args.still_hi)
+        if src_hi.exists() and src_hi.suffix.lower() == ".webp":
+            dest_hi = A_MEDIA / src_hi.name
+            if src_hi.resolve() != dest_hi.resolve():
+                shutil.copy2(src_hi, dest_hi)
+            still_hi = f"media/{dest_hi.name}"
 
     from PIL import Image
 
@@ -143,12 +173,12 @@ def main():
         mw, mh = args.mobile_width, args.mobile_height
         m_frames = resize_mobile(frames, tmp_m, mw, mh, args.mobile_quality)
         print(f"packing {len(m_frames)} mobile frames")
-        m_packs, m_still = pack_set(m_frames, frames_dir, "m", "still-1280.webp")
+        m_packs, m_still = pack_set(m_frames, frames_dir, "m", "still-1280.webp", chunk=args.chunk)
         m_bytes = sum(sum(pack["len"]) for pack in m_packs)
         print(f"  mobile {mw}x{mh}  {m_bytes/1024:.0f} KB total")
 
     write_manifest(
-        {"w": dw, "h": dh, "still": d_still, "packs": d_packs},
+        {"w": dw, "h": dh, "still": d_still, "stillHi": still_hi, "packs": d_packs},
         {"w": mw, "h": mh, "still": m_still, "packs": m_packs},
         A_MEDIA / "manifest.js",
     )
