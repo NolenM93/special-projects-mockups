@@ -40,6 +40,8 @@ body.plain .still-fallback { display: none; }
 .hero-copy {
   position: fixed; left: var(--pad); bottom: 88px; z-index: 5;
   max-width: min(420px, 70vw); pointer-events: none;
+  padding: 12px 18px 14px 0;
+  background: linear-gradient(90deg, rgba(11,11,11,0.72) 40%, transparent);
 }
 .hero-copy h1 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 8px; text-shadow: 0 2px 18px rgba(0,0,0,0.85); }
 .hero-copy p { margin: 0; color: var(--gold-2); font-size: 15px; text-shadow: 0 2px 14px rgba(0,0,0,0.85); }

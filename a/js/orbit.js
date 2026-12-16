@@ -752,6 +752,25 @@ function boot() {
     });
   });
 
+  const navRooms = { theming: "theming", finishes: "textures", craft: "restoration" };
+  document.querySelectorAll(".nav a[href^='#']").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      const island = body.classList.contains("island") || body.classList.contains("booting");
+      if (!island) return;
+      const id = (el.getAttribute("href") || "").replace("#", "");
+      if (id === "about" || id === "contact") {
+        e.preventDefault();
+        location.href = "?plain#" + id;
+        return;
+      }
+      const room = navRooms[id];
+      if (room) {
+        e.preventDefault();
+        activate(room);
+      }
+    });
+  });
+
   resize();
   loadStill()
     .then(() => {
