@@ -184,7 +184,7 @@ function boot() {
       }
     }
   }
-  async function ingestPack(pk) {
+  async function ingestPack(pk, count = true) {
     try {
       const buf = await (await fget(pk.u)).arrayBuffer();
       let off = 0;
@@ -192,32 +192,49 @@ function boot() {
         blobs[pk.first + k] = new Blob([buf.slice(off, off + pk.len[k])], { type: "image/webp" });
         off += pk.len[k];
       }
+      while (loadedMax + 1 < N && blobs[loadedMax + 1]) loadedMax++;
+      if (blobs.every(Boolean)) loadedMax = LAST;
+      if (count) {
+        packsDone++;
+        if (progress) {
+          const total = SET.packs.length || 1;
+          progress.firstElementChild.textContent = `Loading the model ${Math.round((packsDone / total) * 100)}%`;
+          progress.classList.toggle("done", SET.packs.length === 0 || packsDone >= SET.packs.length);
+        }
+      }
+      dirty = true;
+      return true;
     } catch (e) {
       console.warn("pack failed", pk.u);
-    }
-    packsDone++;
-    while (loadedMax + 1 < N && blobs[loadedMax + 1]) loadedMax++;
-    if (blobs.every(Boolean)) loadedMax = LAST;
-    if (progress) {
-      const total = SET.packs.length || 1;
-      progress.firstElementChild.textContent = `Loading the model ${Math.round((packsDone / total) * 100)}%`;
-      progress.classList.toggle("done", SET.packs.length === 0 || packsDone >= SET.packs.length);
+      return false;
     }
   }
   async function loadPacks() {
     const packs = SET.packs;
     if (!packs.length) return;
+    const failed = [];
     // First pack with the still so the spin can start from the home angle.
-    await ingestPack(packs[0]);
+    if (!(await ingestPack(packs[0]))) failed.push(packs[0]);
     dirty = true;
     let next = 1;
     const worker = async () => {
       while (next < packs.length) {
         const pk = packs[next++];
-        await ingestPack(pk);
+        if (!(await ingestPack(pk))) failed.push(pk);
       }
     };
     await Promise.all(Array.from({ length: PACK_WORKERS }, () => worker()));
+    for (let attempt = 0; attempt < 3 && failed.length; attempt++) {
+      await new Promise((res) => setTimeout(res, 500 * (attempt + 1)));
+      const leftover = [];
+      for (const pk of failed) {
+        if (!(await ingestPack(pk))) leftover.push(pk);
+      }
+      failed.splice(0, failed.length, ...leftover);
+    }
+    if (progress && failed.length) {
+      progress.classList.add("done");
+    }
   }
   function manageBitmaps(center, dirn) {
     const c = Math.round(wrap(center));
@@ -281,6 +298,15 @@ function boot() {
   function showable(p) {
     const { a, b } = pairAt(p);
     return hasFrame(a) || hasFrame(b);
+  }
+  function nextShowable(from, dir, maxDist) {
+    const step = 0.25;
+    const lim = Math.max(step, maxDist);
+    for (let d = step; d <= lim + 1e-6; d += step) {
+      const t = from + dir * d;
+      if (showable(t)) return t;
+    }
+    return null;
   }
   function pickDrawable(p) {
     const { a, b, f } = pairAt(p);
@@ -733,7 +759,14 @@ function boot() {
       if (ok) {
         pos = cand;
         dirty = true;
-      } else perf.holds++;
+      } else {
+        const dir = Math.sign(delta) || 1;
+        const skip = nextShowable(pos, dir, Math.max(8, Math.abs(target - pos)));
+        if (skip != null) {
+          pos = skip;
+          dirty = true;
+        } else perf.holds++;
+      }
     } else if (pos !== target && showable(target)) {
       pos = target;
       dirty = true;

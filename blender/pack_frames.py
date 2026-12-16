@@ -110,6 +110,8 @@ def main():
     p.add_argument("--chunk", type=int, default=6)
     p.add_argument("--still-hi", default="")
     args = p.parse_args()
+    if args.chunk < 1:
+        raise SystemExit("--chunk must be a positive integer")
 
     src = Path(args.src)
     frames = sorted(src.glob("frame_*.webp"))
