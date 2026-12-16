@@ -26,7 +26,7 @@ Then open `http://localhost:8080/`.
 | Path | What it is |
 |---|---|
 | `/` | Chooser between the two mockups |
-| `/a/` | Direction A, flagship. Real-time Three.js coastal miniature (drag to rotate, pinch to zoom, tap a room). Falls back to a plain HTML layout if WebGL is missing, after 15 seconds, or with `?plain` / `?list`. |
+| `/a/` | Direction A, flagship. Black and gold miniature pavilion: an 8 second remodel intro, then the finished still with room callouts. Falls back to a plain HTML layout with `?plain` / `?list`. |
 | `/b/` | Direction B. Coastal editorial site. Also the "Classic site" link from A. |
 | `/history/` | Project timeline from Rob's published Our History page, with reserved photo slots for Atlantis, Apple HQ, and the Baseball Hall of Fame. |
 | `/fireplaces/` | Fireplaces and staircases as monumental signatures, using real SRQ Walls frames plus reserved artwork slots. |
@@ -37,18 +37,16 @@ Secondary names used in the site: Robert Wingate, SRQ Walls. Lead brand: Special
 
 The gold circular palm-and-W emblem is Rob's real mark, stored unaltered as `shared/logo.png` (header, footer, favicon) and `blender/textures/logo.png` (gold plaque on the plinth). The PNG is a 600x600 circle on baked black. Do not redraw it.
 
-## Drone fly-through slots
+## Media slots
 
-Real drone fly-through footage is planned later. The mockups already have slots. Drop in an MP4 and it plays muted, autoplay, loop, playsinline, with the still as poster. If the file is missing, the still stays.
-
-| Slot | File to add |
+| Slot | File |
 |---|---|
-| Direction B, full-bleed hero | `b/media/hero-flythrough.mp4` |
-| Direction A, Theming gallery | `a/media/flythrough-theming.mp4` |
-| Direction A, Ornamental Plaster gallery | `a/media/flythrough-plaster.mp4` |
-| Direction A, Restoration gallery | `a/media/flythrough-restoration.mp4` |
-| Direction A, Luxury Residential gallery | `a/media/flythrough-residential.mp4` |
-| Direction A, Textures gallery | `a/media/flythrough-textures.mp4` |
+| Direction A remodel intro (H.264 + AAC) | `a/media/pavilion-remodel-timelapse.mp4` |
+| Direction A finished still | `a/media/pavilion-finished.jpg` |
+| Direction A ambient loop (AAC copy of the intro music) | `a/media/pavilion-ambient.m4a` |
+| Direction B, full-bleed hero fly-through | `b/media/hero-flythrough.mp4` |
+
+Direction B's hero fly-through is still reserved. Drop in an MP4 and it plays muted, autoplay, loop, playsinline, with the still as poster.
 
 ## History and fireplaces artwork slots
 
@@ -64,18 +62,13 @@ Rob's project photography for the national marquee jobs and extra fireplace/stai
 | Staircase / railing artwork | `fireplaces/media/stair-01.webp`, `stair-02.webp` |
 | Tournament Players' Clubhouse @ Sawgrass | `fireplaces/media/sawgrass.webp` |
 
-## Rebuild the miniature (Direction A)
+## Direction A pavilion
 
-Direction A is a real-time Three.js scene. Source lives in `a/src/`. Bundle it with esbuild:
+`/a/` plays `a/media/pavilion-remodel-timelapse.mp4` on load (autoplay, muted, playsinline), then holds on `a/media/pavilion-finished.jpg`. Sound On unmutes the original AAC music, then loops `a/media/pavilion-ambient.m4a` (stream copy of that track). Replay Build restarts the intro. Skip Intro and `prefers-reduced-motion: reduce` go straight to the finished pavilion.
 
-```bash
-npm install
-npm run build:a
-```
+Room logic lives in `a/js/rooms.js` and `a/js/pavilion.js`. No bundle step. GitHub Pages serves the modules as written.
 
-That writes `a/js/app.min.js` (Three.js 0.18x, ESM, es2020). GitHub Pages serves the bundled file. Renderer rules: render on demand, adaptive pixel ratio, Lambert materials, shadows off on phones.
-
-`blender/` still holds the old maquette and wall textures used as real photo maps on the pavilion walls. You do not need Blender to run `/a/`.
+`blender/` still holds an older maquette reference. You do not need Blender to run `/a/`.
 
 ## Copy rules used here
 
