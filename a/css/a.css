@@ -8,7 +8,7 @@ body.island.room-open { overflow: hidden; }
 
 .stage {
   position: fixed; inset: 0; z-index: 1;
-  background: #0b0b0b;
+  background: #c5d5d8;
 }
 .stage canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
 .stage.hovering canvas { cursor: pointer; }
@@ -21,19 +21,19 @@ body.island.room-open { overflow: hidden; }
 body.plain .still-fallback { display: none; }
 
 .leaders { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
-.leaders line { stroke: rgba(196, 163, 90, 0.85); stroke-width: 1; stroke-dasharray: 2 5; }
-.leaders circle { fill: #e8d5a3; stroke: #0b0b0b; stroke-width: 1.4; }
+.leaders line { stroke: rgba(30, 90, 102, 0.75); stroke-width: 1; stroke-dasharray: 2 5; }
+.leaders circle { fill: var(--gold-bright); stroke: var(--ink); stroke-width: 1.4; }
 .labels { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
 .hotspot {
   position: absolute; left: 0; top: 0; pointer-events: auto; touch-action: none;
   font: 500 14px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--ivory); background: rgba(11, 11, 11, 0.78);
-  border: 1px solid var(--gold); border-radius: 999px;
+  color: var(--ink); background: rgba(243, 234, 220, 0.9);
+  border: 1px solid var(--sea); border-radius: 999px;
   padding: 10px 16px; min-height: 42px; white-space: nowrap; cursor: pointer;
   box-shadow: 0 8px 24px rgba(0,0,0,0.35);
 }
 .hotspot:hover, .hotspot.is-hot, .hotspot:focus-visible {
-  background: var(--gold); color: var(--bg); outline: none;
+  background: var(--sea); color: var(--bg); outline: none;
 }
 .hotspot[hidden] { display: none; }
 
@@ -46,10 +46,10 @@ body.plain .still-fallback { display: none; }
   max-width: min(340px, 34vw);
   pointer-events: none;
   padding: 8px 28px 28px 0;
-  background: linear-gradient(180deg, rgba(11,11,11,0.55) 0%, rgba(11,11,11,0.0) 100%);
+  background: linear-gradient(180deg, rgba(243,234,220,0.72) 0%, rgba(243,234,220,0.0) 100%);
 }
-.hero-copy h1 { font-size: clamp(26px, 3.4vw, 40px); margin-bottom: 8px; text-shadow: 0 2px 18px rgba(0,0,0,0.85); }
-.hero-copy p { margin: 0; color: var(--gold-2); font-size: 15px; text-shadow: 0 2px 14px rgba(0,0,0,0.85); }
+.hero-copy h1 { font-size: clamp(26px, 3.4vw, 40px); margin-bottom: 8px; text-shadow: 0 2px 18px rgba(243,234,220,0.85); }
+.hero-copy p { margin: 0; color: var(--sea); font-size: 15px; text-shadow: 0 2px 14px rgba(243,234,220,0.85); }
 
 .bottom-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -60,30 +60,30 @@ body.plain .still-fallback { display: none; }
 .bottom-bar > * { pointer-events: auto; }
 .hint {
   margin: 0; display: inline-flex; align-items: center; gap: 10px;
-  font-size: 13px; letter-spacing: 0.08em; color: var(--gold-2);
-  background: rgba(11,11,11,0.6); border: 1px solid var(--line);
+  font-size: 13px; letter-spacing: 0.08em; color: var(--ink);
+  background: rgba(243,234,220,0.82); border: 1px solid var(--line);
   padding: 8px 14px; border-radius: 999px;
 }
 .alt-links { position: absolute; right: var(--pad); bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; gap: 8px; }
 .alt-links a {
   font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--gold-2); text-decoration: none;
+  color: var(--sea); text-decoration: none;
   border: 1px solid var(--line); padding: 7px 12px;
-  background: rgba(11,11,11,0.72);
+  background: rgba(243,234,220,0.86);
 }
-.alt-links a:hover { background: var(--gold); color: var(--bg); }
+.alt-links a:hover { background: var(--sea); color: var(--bg); }
 
 .progress {
   position: fixed; z-index: 21; left: 50%; bottom: 70px; transform: translateX(-50%);
   margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--gold-2); transition: opacity 0.6s;
+  color: var(--sea); transition: opacity 0.6s;
 }
-.progress.done { opacity: 0; }
+.progress.done { opacity: 0; pointer-events: none; }
 body:not(.island) .progress { display: none; }
 
 .loader {
   position: fixed; inset: 0; z-index: 60; display: none; place-items: center;
-  background: var(--bg); color: var(--gold-2);
+  background: var(--bg); color: var(--sea);
 }
 .loader p { font-family: var(--serif); font-style: italic; font-size: 28px; margin: 12px 0 0; }
 .loader-ring {
@@ -100,12 +100,12 @@ body.island .site-footer, body.booting .site-footer { display: none; }
 
 .room-panel {
   position: fixed; z-index: 40; top: 0; right: 0; bottom: 0;
-  width: min(560px, 100%); background: #0e0e0c;
+  width: min(560px, 100%); background: var(--bg);
   border-left: 1px solid var(--line);
   overflow: auto; padding: 20px 22px 40px;
 }
 .room-panel[hidden] { display: none; }
-.room-head { position: sticky; top: 0; background: #0e0e0c; padding-bottom: 12px; z-index: 1; }
+.room-head { position: sticky; top: 0; background: var(--bg); padding-bottom: 12px; z-index: 1; }
 .room-head h2 { margin-right: 88px; }
 .room-close { position: absolute; top: 12px; right: 0; }
 .room-fly { aspect-ratio: 16 / 9; margin: 0 0 22px; }
@@ -122,7 +122,7 @@ body.plain .leaders,
 body.plain .hint,
 body.plain .hero-copy { display: none !important; }
 body.plain .below { display: block; }
-body.plain .site-header.fixed { position: sticky; top: 0; background: rgba(11,11,11,0.92); border-bottom: 1px solid var(--line-soft); }
+body.plain .site-header.fixed { position: sticky; top: 0; background: rgba(243,234,220,0.94); border-bottom: 1px solid var(--line-soft); }
 body.plain .bottom-bar { position: static; padding: 20px var(--pad) 40px; }
 body.plain .alt-links { position: static; }
 body.plain .alt-links a[href="?plain"] { display: none; }
@@ -136,7 +136,7 @@ body.island .plain-hero, body.booting .plain-hero { display: none; }
     bottom: 128px;
     max-width: min(92vw, 420px);
     padding: 36px 12px 10px 0;
-    background: linear-gradient(180deg, transparent, rgba(11,11,11,0.88) 45%);
+    background: linear-gradient(180deg, transparent, rgba(243,234,220,0.92) 45%);
   }
   .alt-links { position: static; }
   .bottom-bar { flex-direction: column; gap: 10px; }

@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: var(--ivory);
+  color: var(--on-dark);
 }
 .hero-media {
   position: absolute; inset: 0; z-index: 0;
@@ -17,15 +17,23 @@
 .hero-media::after {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(11,11,11,0.35) 0%, rgba(11,11,11,0.15) 40%, rgba(11,11,11,0.82) 100%);
+  background: linear-gradient(180deg, rgba(28,44,52,0.28) 0%, rgba(28,44,52,0.08) 38%, rgba(28,44,52,0.55) 100%);
 }
 .hero-inner {
   position: relative; z-index: 1;
   padding: 0 var(--pad) clamp(40px, 8vw, 80px);
   max-width: 920px;
 }
-.hero .kicker { color: var(--gold-2); }
-.hero h1 { text-shadow: 0 8px 40px rgba(0,0,0,0.45); }
+.hero .kicker { color: var(--gold-bright); }
+.hero h1 { color: var(--on-dark); text-shadow: 0 8px 40px rgba(0,0,0,0.45); }
+.hero .lede,
+.hero-inner p {
+  color: var(--on-dark);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.55), 0 4px 22px rgba(0,0,0,0.55);
+}
+.hero .nav a { color: var(--on-dark); }
+.hero .nav a:hover, .hero .nav a:focus-visible { color: var(--gold-bright); }
+.hero .wordmark { color: var(--on-dark); }
 
 .pair {
   display: grid; gap: 10px;
@@ -60,14 +68,14 @@
 .hero .site-header {
   position: relative; z-index: 2;
   align-self: stretch;
-  background: linear-gradient(180deg, rgba(11,11,11,0.72), transparent);
+  background: linear-gradient(180deg, rgba(28,44,52,0.45), transparent);
   border: 0;
 }
 
 .big-quote {
   padding: clamp(72px, 12vw, 140px) var(--pad);
   text-align: center;
-  background: radial-gradient(ellipse at 50% 0%, #1a1712 0%, var(--bg) 62%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(58, 127, 136, 0.16) 0%, var(--bg) 62%);
 }
 .big-quote .quote { max-width: 18em; margin: 0 auto; }
 
