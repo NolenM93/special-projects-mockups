@@ -1,0 +1,1153 @@
+[
+  {
+    "slug": "mural-wall-close",
+    "src_full": "photos/full/mural-wall-close.webp",
+    "src_thumb": "photos/thumbs/mural-wall-close.webp",
+    "width": 608,
+    "height": 1037,
+    "group": "ornamental",
+    "room": "plaster",
+    "caption": "Grey and silver marbled mural wall, in progress.",
+    "video": "https://www.youtube.com/watch?v=z_7Co-d-cOw",
+    "video_title": "Evolution",
+    "confidence": "A",
+    "role": [
+      "hero-alt",
+      "gallery",
+      "texture-wall"
+    ],
+    "blender": "wall_mural.jpg",
+    "source_file": "assets/candidates/mural-evolution__z_7Co-d-cOw__t022.jpg"
+  },
+  {
+    "slug": "mural-crew-scaffold",
+    "src_full": "photos/full/mural-crew-scaffold.webp",
+    "src_thumb": "photos/thumbs/mural-crew-scaffold.webp",
+    "width": 608,
+    "height": 1037,
+    "group": "ornamental",
+    "room": "plaster",
+    "caption": "Hand finishing the Evolution mural from scaffold.",
+    "video": "https://www.youtube.com/watch?v=z_7Co-d-cOw",
+    "video_title": "Evolution",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process",
+      "about"
+    ],
+    "blender": "frame_mural.jpg",
+    "source_file": "assets/candidates/mural-evolution__z_7Co-d-cOw__t036.jpg"
+  },
+  {
+    "slug": "mural-wall-span",
+    "src_full": "photos/full/mural-wall-span.webp",
+    "src_thumb": "photos/thumbs/mural-wall-span.webp",
+    "width": 608,
+    "height": 1037,
+    "group": "ornamental",
+    "room": "plaster",
+    "caption": "The mural wall as it grows across the corridor.",
+    "video": "https://www.youtube.com/watch?v=z_7Co-d-cOw",
+    "video_title": "Evolution",
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/mural-evolution__z_7Co-d-cOw__t046.jpg"
+  },
+  {
+    "slug": "mural-finished-close",
+    "src_full": "photos/full/mural-finished-close.webp",
+    "src_thumb": "photos/thumbs/mural-finished-close.webp",
+    "width": 608,
+    "height": 1037,
+    "group": "ornamental",
+    "room": "plaster",
+    "caption": "Finished mural surface, grey and silver marble.",
+    "video": "https://www.youtube.com/watch?v=JG6T0JE7ZTU",
+    "video_title": "Evolution magic",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "textures"
+    ],
+    "blender": "tex_mural_finish.jpg",
+    "source_file": "assets/candidates/mural-evolution-magic__JG6T0JE7ZTU__t010.jpg"
+  },
+  {
+    "slug": "mural-corridor",
+    "src_full": "photos/full/mural-corridor.webp",
+    "src_thumb": "photos/thumbs/mural-corridor.webp",
+    "width": 608,
+    "height": 1037,
+    "group": "ornamental",
+    "room": "plaster",
+    "caption": "Finished corridor after the mural wall.",
+    "video": "https://www.youtube.com/watch?v=JG6T0JE7ZTU",
+    "video_title": "Evolution magic",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "hero-b-alt"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/mural-evolution-magic__JG6T0JE7ZTU__t018.jpg"
+  },
+  {
+    "slug": "mural-corridor-entry",
+    "src_full": "photos/full/mural-corridor-entry.webp",
+    "src_thumb": "photos/thumbs/mural-corridor-entry.webp",
+    "width": 608,
+    "height": 1037,
+    "group": "ornamental",
+    "room": "plaster",
+    "caption": "Corridor with the finished mural wall.",
+    "video": "https://www.youtube.com/watch?v=JG6T0JE7ZTU",
+    "video_title": "Evolution magic",
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/mural-evolution-magic__JG6T0JE7ZTU__t003.jpg"
+  },
+  {
+    "slug": "ornamental-fireplace",
+    "src_full": "photos/full/ornamental-fireplace.webp",
+    "src_thumb": "photos/thumbs/ornamental-fireplace.webp",
+    "width": 480,
+    "height": 819,
+    "group": "ornamental",
+    "room": "plaster",
+    "caption": "Ornamental plaster at a St. Petersburg residence, fireplace wall.",
+    "video": "https://www.youtube.com/watch?v=tA-5BLaAw-Q",
+    "video_title": "Ornamental Plastering at a home in St. Petersburg, FL",
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": "wall_ornamental.jpg",
+    "source_file": "assets/candidates/ornamental-plaster-residential__tA-5BLaAw-Q__t022.jpg"
+  },
+  {
+    "slug": "ornamental-kitchen",
+    "src_full": "photos/full/ornamental-kitchen.webp",
+    "src_thumb": "photos/thumbs/ornamental-kitchen.webp",
+    "width": 480,
+    "height": 819,
+    "group": "ornamental",
+    "room": "plaster",
+    "caption": "Residential ornamental plaster, kitchen volume.",
+    "video": "https://www.youtube.com/watch?v=tA-5BLaAw-Q",
+    "video_title": "Ornamental Plastering at a home in St. Petersburg, FL",
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/ornamental-plaster-residential__tA-5BLaAw-Q__t006.jpg"
+  },
+  {
+    "slug": "ornamental-volume",
+    "src_full": "photos/full/ornamental-volume.webp",
+    "src_thumb": "photos/thumbs/ornamental-volume.webp",
+    "width": 480,
+    "height": 819,
+    "group": "ornamental",
+    "room": "plaster",
+    "caption": "Tall plaster walls and architectural detailing.",
+    "video": "https://www.youtube.com/watch?v=tA-5BLaAw-Q",
+    "video_title": "Ornamental Plastering at a home in St. Petersburg, FL",
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/ornamental-plaster-residential__tA-5BLaAw-Q__t038.jpg"
+  },
+  {
+    "slug": "venetian-close",
+    "src_full": "photos/full/venetian-close.webp",
+    "src_thumb": "photos/thumbs/venetian-close.webp",
+    "width": 608,
+    "height": 891,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Authentic Venetian plaster, close surface.",
+    "video": "https://www.youtube.com/watch?v=tEaWLtvwtW4",
+    "video_title": "AUTHENTIC VENETIAN PLASTER DONE RIGHT!",
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": "tex_venetian.jpg",
+    "source_file": "assets/candidates/authentic-venetian__tEaWLtvwtW4__t014.jpg"
+  },
+  {
+    "slug": "venetian-sheen",
+    "src_full": "photos/full/venetian-sheen.webp",
+    "src_thumb": "photos/thumbs/venetian-sheen.webp",
+    "width": 608,
+    "height": 891,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Polished Venetian plaster sheen.",
+    "video": "https://www.youtube.com/watch?v=tEaWLtvwtW4",
+    "video_title": "AUTHENTIC VENETIAN PLASTER DONE RIGHT!",
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/authentic-venetian__tEaWLtvwtW4__t019.jpg"
+  },
+  {
+    "slug": "polished-sample",
+    "src_full": "photos/full/polished-sample.webp",
+    "src_thumb": "photos/thumbs/polished-sample.webp",
+    "width": 608,
+    "height": 891,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Polished Venetian plaster sample on the wall.",
+    "video": "https://www.youtube.com/watch?v=1VxLJmszmi8",
+    "video_title": "POLISHED VENETIAN PLASTER AT ITS BEST!!",
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": "tex_polished.jpg",
+    "source_file": "assets/candidates/polished-venetian__1VxLJmszmi8__t007.jpg"
+  },
+  {
+    "slug": "liquid-marble-surface",
+    "src_full": "photos/full/liquid-marble-surface.webp",
+    "src_thumb": "photos/thumbs/liquid-marble-surface.webp",
+    "width": 608,
+    "height": 842,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Liquid marble finish under polish.",
+    "video": "https://www.youtube.com/watch?v=PSGdygkpwg8",
+    "video_title": "LIQUID MARBLE",
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": "tex_marble.jpg",
+    "source_file": "assets/candidates/liquid-marble__PSGdygkpwg8__t003.jpg"
+  },
+  {
+    "slug": "liquid-marble-polish",
+    "src_full": "photos/full/liquid-marble-polish.webp",
+    "src_thumb": "photos/thumbs/liquid-marble-polish.webp",
+    "width": 608,
+    "height": 842,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Polishing a liquid marble surface.",
+    "video": "https://www.youtube.com/watch?v=PSGdygkpwg8",
+    "video_title": "LIQUID MARBLE",
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery",
+      "process"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/liquid-marble__PSGdygkpwg8__t011.jpg"
+  },
+  {
+    "slug": "ocean-stucco",
+    "src_full": "photos/full/ocean-stucco.webp",
+    "src_thumb": "photos/thumbs/ocean-stucco.webp",
+    "width": 480,
+    "height": 705,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Ocean Walls stucco texture close-up.",
+    "video": "https://www.youtube.com/watch?v=UlTMxDssXNc",
+    "video_title": "Ocean Walls",
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": "tex_ocean.jpg",
+    "source_file": "assets/candidates/ocean-walls__UlTMxDssXNc__t005.jpg"
+  },
+  {
+    "slug": "plaster-close-sand",
+    "src_full": "photos/full/plaster-close-sand.webp",
+    "src_thumb": "photos/thumbs/plaster-close-sand.webp",
+    "width": 480,
+    "height": 705,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Plaster texture close-up, from sandpaper to finish.",
+    "video": "https://www.youtube.com/watch?v=EwBTlbNdYcE",
+    "video_title": "From sandpaper to Rico Suave",
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/sandpaper-to-rico-suave__EwBTlbNdYcE__t012.jpg"
+  },
+  {
+    "slug": "woolworth-timber",
+    "src_full": "photos/full/woolworth-timber.webp",
+    "src_thumb": "photos/thumbs/woolworth-timber.webp",
+    "width": 608,
+    "height": 813,
+    "group": "restoration",
+    "room": "restoration",
+    "caption": "F.W. Woolworth building, Clearwater. Exposed timber and historical restoration in progress.",
+    "video": "https://www.youtube.com/watch?v=rOM2Q-tclM4",
+    "video_title": "HISTORICAL RESTORATION",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": "wall_restoration.jpg",
+    "source_file": "assets/candidates/historical-restoration__rOM2Q-tclM4__t005.jpg"
+  },
+  {
+    "slug": "woolworth-shell",
+    "src_full": "photos/full/woolworth-shell.webp",
+    "src_thumb": "photos/thumbs/woolworth-shell.webp",
+    "width": 309,
+    "height": 821,
+    "group": "restoration",
+    "room": "restoration",
+    "caption": "Historical restoration shell, timber ceiling and open floor.",
+    "video": "https://www.youtube.com/watch?v=rOM2Q-tclM4",
+    "video_title": "HISTORICAL RESTORATION",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/historical-restoration__rOM2Q-tclM4__t002.jpg"
+  },
+  {
+    "slug": "clearwater-studs",
+    "src_full": "photos/full/clearwater-studs.webp",
+    "src_thumb": "photos/thumbs/clearwater-studs.webp",
+    "width": 608,
+    "height": 889,
+    "group": "restoration",
+    "room": "restoration",
+    "caption": "Metal stud framing in progress, Clearwater.",
+    "video": "https://www.youtube.com/watch?v=wa0wZ-RBwxs",
+    "video_title": "Clearwater framing",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": "wall_framing.jpg",
+    "source_file": "assets/candidates/clearwater-framing__wa0wZ-RBwxs__t003.jpg"
+  },
+  {
+    "slug": "clearwater-framing-run",
+    "src_full": "photos/full/clearwater-framing-run.webp",
+    "src_thumb": "photos/thumbs/clearwater-framing-run.webp",
+    "width": 608,
+    "height": 891,
+    "group": "restoration",
+    "room": "restoration",
+    "caption": "Metal framing run before drywall.",
+    "video": "https://www.youtube.com/watch?v=wa0wZ-RBwxs",
+    "video_title": "Clearwater framing",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/clearwater-framing__wa0wZ-RBwxs__t009.jpg"
+  },
+  {
+    "slug": "theming-framing",
+    "src_full": "photos/full/theming-framing.webp",
+    "src_thumb": "photos/thumbs/theming-framing.webp",
+    "width": 608,
+    "height": 619,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Framing a themed interior, in progress.",
+    "video": "https://www.youtube.com/watch?v=koLeIySIzys",
+    "video_title": "Cowboy Up",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/cowboy-up__koLeIySIzys__t003.jpg"
+  },
+  {
+    "slug": "theming-framing-2",
+    "src_full": "photos/full/theming-framing-2.webp",
+    "src_thumb": "photos/thumbs/theming-framing-2.webp",
+    "width": 608,
+    "height": 619,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Theming build-out at the framing stage.",
+    "video": "https://www.youtube.com/watch?v=koLeIySIzys",
+    "video_title": "Cowboy Up",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/cowboy-up__koLeIySIzys__t006.jpg"
+  },
+  {
+    "slug": "coffered-ceiling",
+    "src_full": "photos/full/coffered-ceiling.webp",
+    "src_thumb": "photos/thumbs/coffered-ceiling.webp",
+    "width": 608,
+    "height": 821,
+    "group": "restoration",
+    "room": "residential",
+    "caption": "Coffered and curved ceiling in progress. It is not how you start, it is how you finish.",
+    "video": "https://www.youtube.com/watch?v=qTs2LYuuIDI",
+    "video_title": "It's not how you start it's how you finish",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": "wall_coffers.jpg",
+    "source_file": "assets/candidates/how-you-finish__qTs2LYuuIDI__t014.jpg"
+  },
+  {
+    "slug": "coffered-ceiling-2",
+    "src_full": "photos/full/coffered-ceiling-2.webp",
+    "src_thumb": "photos/thumbs/coffered-ceiling-2.webp",
+    "width": 608,
+    "height": 821,
+    "group": "restoration",
+    "room": "residential",
+    "caption": "Architectural ceiling detailing before the finish.",
+    "video": "https://www.youtube.com/watch?v=qTs2LYuuIDI",
+    "video_title": "It's not how you start it's how you finish",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/how-you-finish__qTs2LYuuIDI__t009.jpg"
+  },
+  {
+    "slug": "stilts-finish",
+    "src_full": "photos/full/stilts-finish.webp",
+    "src_thumb": "photos/thumbs/stilts-finish.webp",
+    "width": 480,
+    "height": 705,
+    "group": "restoration",
+    "room": "textures",
+    "caption": "Level 5 finishing on stilts.",
+    "video": "https://www.youtube.com/watch?v=EwBTlbNdYcE",
+    "video_title": "From sandpaper to Rico Suave",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/sandpaper-to-rico-suave__EwBTlbNdYcE__t020.jpg"
+  },
+  {
+    "slug": "lobby-slat-wall",
+    "src_full": "photos/full/lobby-slat-wall.webp",
+    "src_thumb": "photos/thumbs/lobby-slat-wall.webp",
+    "width": 608,
+    "height": 993,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Lobby feature wall with wood slats and plaster, in progress.",
+    "video": "https://www.youtube.com/watch?v=6cGX6MVdC7g",
+    "video_title": "Curved stair lobby 2026",
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": "wall_lobby.jpg",
+    "source_file": "assets/candidates/lobby-curved-stair-2026__6cGX6MVdC7g__t005.jpg"
+  },
+  {
+    "slug": "lobby-scaffold",
+    "src_full": "photos/full/lobby-scaffold.webp",
+    "src_thumb": "photos/thumbs/lobby-scaffold.webp",
+    "width": 608,
+    "height": 1015,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Scaffold in a plastered lobby volume.",
+    "video": "https://www.youtube.com/watch?v=6cGX6MVdC7g",
+    "video_title": "Curved stair lobby 2026",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/lobby-curved-stair-2026__6cGX6MVdC7g__t012.jpg"
+  },
+  {
+    "slug": "lobby-plaster",
+    "src_full": "photos/full/lobby-plaster.webp",
+    "src_thumb": "photos/thumbs/lobby-plaster.webp",
+    "width": 608,
+    "height": 1015,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Plaster walls in a curved-stair lobby.",
+    "video": "https://www.youtube.com/watch?v=6cGX6MVdC7g",
+    "video_title": "Curved stair lobby 2026",
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/lobby-curved-stair-2026__6cGX6MVdC7g__t020.jpg"
+  },
+  {
+    "slug": "rob-longboat",
+    "src_full": "photos/full/rob-longboat.webp",
+    "src_thumb": "photos/thumbs/rob-longboat.webp",
+    "width": 1280,
+    "height": 720,
+    "group": "about",
+    "room": "residential",
+    "caption": "Rob on a Longboat Key condo remodel, 2017.",
+    "video": "https://www.youtube.com/watch?v=diwl8ZqSLq8",
+    "video_title": "Summer 2017 Condo Remodel Longboat Key",
+    "confidence": "A",
+    "role": [
+      "about"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/longboat-condo-2017__diwl8ZqSLq8__t015.jpg"
+  },
+  {
+    "slug": "longboat-plaster-wall",
+    "src_full": "photos/full/longboat-plaster-wall.webp",
+    "src_thumb": "photos/thumbs/longboat-plaster-wall.webp",
+    "width": 1280,
+    "height": 720,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Tall plaster wall, Longboat Key condo remodel.",
+    "video": "https://www.youtube.com/watch?v=diwl8ZqSLq8",
+    "video_title": "Summer 2017 Condo Remodel Longboat Key",
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/longboat-condo-2017__diwl8ZqSLq8__t005.jpg"
+  },
+  {
+    "slug": "pier22-waterfront",
+    "src_full": "photos/full/pier22-waterfront.webp",
+    "src_thumb": "photos/thumbs/pier22-waterfront.webp",
+    "width": 608,
+    "height": 799,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Pier 22, Bradenton. Theming: interior remodel looking to the water.",
+    "video": "https://www.youtube.com/watch?v=hG0CXToYSYs",
+    "video_title": "Pier 22 remodel",
+    "confidence": "B",
+    "role": [
+      "gallery",
+      "hero-theming"
+    ],
+    "blender": "wall_theming.jpg",
+    "source_file": "assets/candidates/pier22-remodel__hG0CXToYSYs__t014.jpg"
+  },
+  {
+    "slug": "pier22-arches",
+    "src_full": "photos/full/pier22-arches.webp",
+    "src_thumb": "photos/thumbs/pier22-arches.webp",
+    "width": 608,
+    "height": 799,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Pier 22 dining room with arched openings and decorative stucco columns.",
+    "video": "https://www.youtube.com/watch?v=hG0CXToYSYs",
+    "video_title": "Pier 22 remodel",
+    "confidence": "B",
+    "role": [
+      "gallery"
+    ],
+    "blender": "frame_theming.jpg",
+    "source_file": "assets/candidates/pier22-remodel__hG0CXToYSYs__t026.jpg"
+  },
+  {
+    "slug": "pier22-interior",
+    "src_full": "photos/full/pier22-interior.webp",
+    "src_thumb": "photos/thumbs/pier22-interior.webp",
+    "width": 608,
+    "height": 799,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Pier 22 restaurant interior after themed remodel.",
+    "video": "https://www.youtube.com/watch?v=hG0CXToYSYs",
+    "video_title": "Pier 22 remodel",
+    "confidence": "B",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/pier22-remodel__hG0CXToYSYs__t008.jpg"
+  },
+  {
+    "slug": "pier22-booths",
+    "src_full": "photos/full/pier22-booths.webp",
+    "src_thumb": "photos/thumbs/pier22-booths.webp",
+    "width": 608,
+    "height": 799,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Themed dining, Pier 22, Bradenton.",
+    "video": "https://www.youtube.com/watch?v=hG0CXToYSYs",
+    "video_title": "Pier 22 remodel",
+    "confidence": "B",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/pier22-remodel__hG0CXToYSYs__t032.jpg"
+  },
+  {
+    "slug": "pier22-build",
+    "src_full": "photos/full/pier22-build.webp",
+    "src_thumb": "photos/thumbs/pier22-build.webp",
+    "width": 480,
+    "height": 705,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Pier 22, Bradenton. Framing and decorative themed stucco.",
+    "video": "https://www.youtube.com/watch?v=RzI_v9Om8dw",
+    "video_title": "Pier 22, Bradenton FL",
+    "confidence": "B",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/pier22__RzI_v9Om8dw__t035.jpg"
+  },
+  {
+    "slug": "pier22-exterior",
+    "src_full": "photos/full/pier22-exterior.webp",
+    "src_thumb": "photos/thumbs/pier22-exterior.webp",
+    "width": 480,
+    "height": 705,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Pier 22 exterior during themed build-out.",
+    "video": "https://www.youtube.com/watch?v=RzI_v9Om8dw",
+    "video_title": "Pier 22, Bradenton FL",
+    "confidence": "B",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/pier22__RzI_v9Om8dw__t020.jpg"
+  },
+  {
+    "slug": "coastal-plaster-lobby",
+    "src_full": "photos/full/coastal-plaster-lobby.webp",
+    "src_thumb": "photos/thumbs/coastal-plaster-lobby.webp",
+    "width": 608,
+    "height": 599,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Coastal elegant plaster panels.",
+    "video": "https://www.youtube.com/watch?v=PB-cQRUZG3Q",
+    "video_title": "Coastal Elegant Plaster",
+    "confidence": "B",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/coastal-elegant-plaster__PB-cQRUZG3Q__t014.jpg"
+  },
+  {
+    "slug": "coastal-plaster-light",
+    "src_full": "photos/full/coastal-plaster-light.webp",
+    "src_thumb": "photos/thumbs/coastal-plaster-light.webp",
+    "width": 608,
+    "height": 891,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Light plaster wall panels in a lobby volume.",
+    "video": "https://www.youtube.com/watch?v=PB-cQRUZG3Q",
+    "video_title": "Coastal Elegant Plaster",
+    "confidence": "B",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/coastal-elegant-plaster__PB-cQRUZG3Q__t019.jpg"
+  },
+  {
+    "slug": "beachplace-interior",
+    "src_full": "photos/full/beachplace-interior.webp",
+    "src_thumb": "photos/thumbs/beachplace-interior.webp",
+    "width": 1088,
+    "height": 720,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Coastal residence interior, Beachplace 502.",
+    "video": "https://www.youtube.com/watch?v=hM3KgEv8tMc",
+    "video_title": "Beachplace 502",
+    "confidence": "B",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/beachplace-502__hM3KgEv8tMc__t030.jpg"
+  },
+  {
+    "slug": "beachplace-room",
+    "src_full": "photos/full/beachplace-room.webp",
+    "src_thumb": "photos/thumbs/beachplace-room.webp",
+    "width": 1088,
+    "height": 720,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Beachplace 502 living volume.",
+    "video": "https://www.youtube.com/watch?v=hM3KgEv8tMc",
+    "video_title": "Beachplace 502",
+    "confidence": "B",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/beachplace-502__hM3KgEv8tMc__t050.jpg"
+  },
+  {
+    "slug": "last-job-bedroom",
+    "src_full": "photos/full/last-job-bedroom.webp",
+    "src_thumb": "photos/thumbs/last-job-bedroom.webp",
+    "width": 608,
+    "height": 891,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Finished bedroom with wood accent wall.",
+    "video": "https://www.youtube.com/watch?v=UhrgYVGAqIA",
+    "video_title": "YOU ARE ONLY AS GOOD AS YOUR LAST JOB!",
+    "confidence": "B",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/last-job__UhrgYVGAqIA__t014.jpg"
+  },
+  {
+    "slug": "feature-bath",
+    "src_full": "photos/full/feature-bath.webp",
+    "src_thumb": "photos/thumbs/feature-bath.webp",
+    "width": 608,
+    "height": 891,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Finished bath and decorative feature wall.",
+    "video": "https://www.youtube.com/watch?v=BF0Jgmw5Usg",
+    "video_title": "WE LOVE WHAT WE DO",
+    "confidence": "B",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/we-love-what-we-do__BF0Jgmw5Usg__t015.jpg"
+  },
+  {
+    "slug": "mica-curved-lobby",
+    "src_full": "photos/full/mica-curved-lobby.webp",
+    "src_thumb": "photos/thumbs/mica-curved-lobby.webp",
+    "width": 980,
+    "height": 670,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Curved lobby walls in mica-infused plaster.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "hero-b",
+      "gallery",
+      "flythrough-poster"
+    ],
+    "blender": "wall_residential.jpg",
+    "source_file": "research/srq-gallery-images/luxuryresidential020.jpg"
+  },
+  {
+    "slug": "mica-seating",
+    "src_full": "photos/full/mica-seating.webp",
+    "src_thumb": "photos/thumbs/mica-seating.webp",
+    "width": 980,
+    "height": 670,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Mica plaster in a curved seating alcove.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": "frame_residential.jpg",
+    "source_file": "research/srq-gallery-images/luxuryresidential018.jpg"
+  },
+  {
+    "slug": "mica-art-wall",
+    "src_full": "photos/full/mica-art-wall.webp",
+    "src_thumb": "photos/thumbs/mica-art-wall.webp",
+    "width": 980,
+    "height": 670,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Mica-infused plaster wall with art.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/luxuryresidential008.jpg"
+  },
+  {
+    "slug": "wood-ceiling-hall",
+    "src_full": "photos/full/wood-ceiling-hall.webp",
+    "src_thumb": "photos/thumbs/wood-ceiling-hall.webp",
+    "width": 980,
+    "height": 670,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Signature wood ceiling and mica plaster hall.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/luxuryresidential005.jpg"
+  },
+  {
+    "slug": "wood-ceiling-detail",
+    "src_full": "photos/full/wood-ceiling-detail.webp",
+    "src_thumb": "photos/thumbs/wood-ceiling-detail.webp",
+    "width": 980,
+    "height": 670,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Diagonal wood ceiling.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/luxuryresidential010.jpg"
+  },
+  {
+    "slug": "wood-bath",
+    "src_full": "photos/full/wood-bath.webp",
+    "src_thumb": "photos/thumbs/wood-bath.webp",
+    "width": 980,
+    "height": 670,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Wood walls and decorative finish in a bath.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/luxuryresidential015.jpg"
+  },
+  {
+    "slug": "condo-towers",
+    "src_full": "photos/full/condo-towers.webp",
+    "src_thumb": "photos/thumbs/condo-towers.webp",
+    "width": 980,
+    "height": 670,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Condo public-space work on Florida's west coast.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/luxuryresidential016.jpg"
+  },
+  {
+    "slug": "tex-turquoise",
+    "src_full": "photos/full/tex-turquoise.webp",
+    "src_thumb": "photos/thumbs/tex-turquoise.webp",
+    "width": 980,
+    "height": 670,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Polished turquoise plaster.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": "tex_turquoise.jpg",
+    "source_file": "research/srq-gallery-images/texture022.jpg"
+  },
+  {
+    "slug": "tex-mica-speckle",
+    "src_full": "photos/full/tex-mica-speckle.webp",
+    "src_thumb": "photos/thumbs/tex-mica-speckle.webp",
+    "width": 980,
+    "height": 670,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Mica-infused stone plaster.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": "tex_mica.jpg",
+    "source_file": "research/srq-gallery-images/texture023.jpg"
+  },
+  {
+    "slug": "tex-blue-mica",
+    "src_full": "photos/full/tex-blue-mica.webp",
+    "src_thumb": "photos/thumbs/tex-blue-mica.webp",
+    "width": 980,
+    "height": 670,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Blue plaster with shaved mica.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": "tex_blue.jpg",
+    "source_file": "research/srq-gallery-images/references001.jpg"
+  },
+  {
+    "slug": "tex-gold-mica",
+    "src_full": "photos/full/tex-gold-mica.webp",
+    "src_thumb": "photos/thumbs/tex-gold-mica.webp",
+    "width": 980,
+    "height": 670,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Gold metallic plaster close-up.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": "tex_gold.jpg",
+    "source_file": "research/srq-gallery-images/references002.jpg"
+  },
+  {
+    "slug": "tex-silver-mica",
+    "src_full": "photos/full/tex-silver-mica.webp",
+    "src_thumb": "photos/thumbs/tex-silver-mica.webp",
+    "width": 980,
+    "height": 670,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Silver metallic plaster close-up.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/references003.jpg"
+  },
+  {
+    "slug": "tex-stone-plaster",
+    "src_full": "photos/full/tex-stone-plaster.webp",
+    "src_thumb": "photos/thumbs/tex-stone-plaster.webp",
+    "width": 980,
+    "height": 670,
+    "group": "textures",
+    "room": "textures",
+    "caption": "Pulverized stone plaster close-up.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "textures",
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/references004.jpg"
+  },
+  {
+    "slug": "restaurant-plaster-progress",
+    "src_full": "photos/full/restaurant-plaster-progress.webp",
+    "src_thumb": "photos/thumbs/restaurant-plaster-progress.webp",
+    "width": 980,
+    "height": 670,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Restaurant plaster walls during a remodel.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "process"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/commercial006.jpg"
+  },
+  {
+    "slug": "commercial-lounge",
+    "src_full": "photos/full/commercial-lounge.webp",
+    "src_thumb": "photos/thumbs/commercial-lounge.webp",
+    "width": 980,
+    "height": 670,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Commercial interior, educational facility lounge.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/commercial001.jpg"
+  },
+  {
+    "slug": "commercial-corridor",
+    "src_full": "photos/full/commercial-corridor.webp",
+    "src_thumb": "photos/thumbs/commercial-corridor.webp",
+    "width": 980,
+    "height": 670,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Commercial corridor finishes.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/commercial003.jpg"
+  },
+  {
+    "slug": "commercial-showroom",
+    "src_full": "photos/full/commercial-showroom.webp",
+    "src_thumb": "photos/thumbs/commercial-showroom.webp",
+    "width": 980,
+    "height": 670,
+    "group": "theming",
+    "room": "theming",
+    "caption": "Showroom walls in a commercial interior.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/commercial010.jpg"
+  },
+  {
+    "slug": "res-living",
+    "src_full": "photos/full/res-living.webp",
+    "src_thumb": "photos/thumbs/res-living.webp",
+    "width": 980,
+    "height": 670,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Luxury residential interior finishes.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/luxuryresidential012.jpg"
+  },
+  {
+    "slug": "res-curved-2",
+    "src_full": "photos/full/res-curved-2.webp",
+    "src_thumb": "photos/thumbs/res-curved-2.webp",
+    "width": 980,
+    "height": 670,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Curved plaster walls in a condo public space.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/luxuryresidential021.jpg"
+  },
+  {
+    "slug": "res-evening",
+    "src_full": "photos/full/res-evening.webp",
+    "src_thumb": "photos/thumbs/res-evening.webp",
+    "width": 980,
+    "height": 670,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Finished residential volume.",
+    "video": null,
+    "video_title": null,
+    "confidence": "A",
+    "role": [
+      "gallery"
+    ],
+    "blender": null,
+    "source_file": "research/srq-gallery-images/luxuryresidential024.jpg"
+  }
+]
