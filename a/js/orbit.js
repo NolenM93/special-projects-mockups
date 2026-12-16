@@ -70,6 +70,7 @@ function boot() {
     preserveDrawingBuffer: false,
   });
   if (!gl) throw new Error("no webgl2");
+  gl.clearColor(197 / 255, 213 / 255, 216 / 255, 1);
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
     body.className = "plain";
@@ -108,7 +109,8 @@ function boot() {
         a = smoothstep(0.0, uFade, uv.y) * (1.0 - smoothstep(1.0 - uFade * 0.6, 1.0, uv.y));
         a *= smoothstep(0.0, 0.015, uv.x) * (1.0 - smoothstep(0.985, 1.0, uv.x));
       }
-      o = vec4(clamp(col, 0.0, 1.0) * a, 1.0);
+      vec3 haze = vec3(0.773, 0.835, 0.847);
+      o = vec4(mix(haze, clamp(col, 0.0, 1.0), a), 1.0);
     }`;
   function sh(type, src) {
     const s = gl.createShader(type);
@@ -160,7 +162,7 @@ function boot() {
     pool.push({ t, frame: -1, used: 0 });
   }
   const blank = newTex();
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([12, 11, 10, 255]));
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([197, 213, 216, 255]));
   let useClock = 0;
 
   const blobs = new Array(N).fill(null);
@@ -652,6 +654,7 @@ function boot() {
   function render() {
     const e = effective();
     gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT);
     const q = wrap(pos);
     const effStill = userActed ? 0 : sm * clamp(1 - q / 0.6, 0, 1);
     let mix = 0;

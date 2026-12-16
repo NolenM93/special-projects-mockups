@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build the Special Projects black-and-gold architectural maquette.
+"""Build the Special Projects daylight coastal architectural maquette.
 
 Run inside Blender:
   blender --background --python blender/build_maquette.py
 
-Five cutaway rooms on a gallery plinth, Rob's real photos as interior
-finishes, mood lighting, orbit camera.
+Five cutaway rooms on a sand and stone plinth, Rob's real photos as interior
+finishes, warm sun and sea-haze lighting, orbit camera.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ ROOMS = [
         "wall": "wall_theming.jpg",
         "frame": "frame_theming.jpg",
         "side": "tex_gold.jpg",
-        "floor": (0.06, 0.04, 0.03, 1),
+        "floor": (0.42, 0.32, 0.24, 1),
     },
     {
         "id": "plaster",
@@ -40,7 +40,7 @@ ROOMS = [
         "wall": "wall_mural.jpg",
         "frame": "frame_mural.jpg",
         "side": "tex_venetian.jpg",
-        "floor": (0.22, 0.20, 0.18, 1),
+        "floor": (0.62, 0.58, 0.52, 1),
     },
     {
         "id": "restoration",
@@ -51,7 +51,7 @@ ROOMS = [
         "wall": "wall_restoration.jpg",
         "frame": "wall_framing.jpg",
         "side": "wall_framing.jpg",
-        "floor": (0.14, 0.10, 0.07, 1),
+        "floor": (0.50, 0.42, 0.32, 1),
     },
     {
         "id": "residential",
@@ -62,7 +62,7 @@ ROOMS = [
         "wall": "wall_residential.jpg",
         "frame": "frame_residential.jpg",
         "side": "tex_mica.jpg",
-        "floor": (0.28, 0.26, 0.22, 1),
+        "floor": (0.70, 0.66, 0.58, 1),
     },
     {
         "id": "textures",
@@ -73,7 +73,7 @@ ROOMS = [
         "wall": "tex_turquoise.jpg",
         "frame": "tex_marble.jpg",
         "side": "tex_blue.jpg",
-        "floor": (0.07, 0.07, 0.08, 1),
+        "floor": (0.36, 0.40, 0.42, 1),
     },
 ]
 
@@ -122,7 +122,7 @@ def principled(name, **kw):
     return mat
 
 
-def photo_mat(name, path, emit=0.18, rough=0.32, coat=0.35, coat_rough=0.12, spec=0.5, metal=0.0):
+def photo_mat(name, path, emit=0.06, rough=0.38, coat=0.22, coat_rough=0.18, spec=0.45, metal=0.0):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -157,17 +157,17 @@ def gold():
 
 def black_stone():
     return principled(
-        "BlackStone",
-        base_color=(0.012, 0.011, 0.012, 1),
-        metallic=0.04,
-        roughness=0.42,
-        specular=0.4,
-        coat=0.12,
-        coat_roughness=0.28,
+        "Limestone",
+        base_color=(0.38, 0.34, 0.28, 1),
+        metallic=0.02,
+        roughness=0.58,
+        specular=0.32,
+        coat=0.06,
+        coat_roughness=0.4,
     )
 
 
-def plaster(color=(0.18, 0.16, 0.14, 1), rough=0.42):
+def plaster(color=(0.72, 0.66, 0.56, 1), rough=0.48):
     return principled(
         "Plaster",
         base_color=color,
@@ -441,7 +441,7 @@ def make_scaffold(col, g, stone):
 
 
 def make_bench(col, g):
-    wood = principled("BenchWood", base_color=(0.08, 0.055, 0.035, 1), roughness=0.42)
+    wood = principled("BenchWood", base_color=(0.42, 0.30, 0.18, 1), roughness=0.55)
     add_box(col, "Bench", (0.20, 0.07, 0.01), (0, 0, 0.182), mat=wood)
     add_box(col, "BenchGold", (0.204, 0.074, 0.003), (0, 0, 0.176), mat=g)
     for i, (name, x) in enumerate((("tex_polished.jpg", -0.06), ("tex_marble.jpg", 0.0), ("tex_ocean.jpg", 0.06))):
@@ -469,9 +469,9 @@ def make_palms(col):
 
 
 def studio(col):
-    floor = principled("StudioFloor", base_color=(0.006, 0.005, 0.005, 1), metallic=0.02, roughness=0.62, specular=0.2)
+    floor = principled("StudioFloor", base_color=(0.46, 0.40, 0.32, 1), metallic=0.0, roughness=0.78, specular=0.16)
     add_cyl(col, "StudioFloor", 3.6, 0.04, (0, 0, -0.02), mat=floor, segs=64)
-    cyc = principled("Cyc", base_color=(0.003, 0.003, 0.003, 1), roughness=1.0)
+    cyc = principled("Cyc", base_color=(0.42, 0.56, 0.62, 1), roughness=1.0)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=4.4, location=(0, 0, 1.1), segments=48, ring_count=24)
     dome = bpy.context.object
     dome.name = "Cyc"
@@ -490,28 +490,28 @@ def lights():
     k = bpy.context.object
     k.name = "Key"
     k.rotation_euler = (math.radians(52), 0, math.radians(38))
-    k.data.size = 1.2
-    k.data.energy = 140
-    k.data.color = (1.0, 0.88, 0.68)
+    k.data.size = 1.6
+    k.data.energy = 170
+    k.data.color = (1.0, 0.93, 0.80)
 
     bpy.ops.object.light_add(type="AREA", location=(-1.6, -0.8, 1.0))
     f = bpy.context.object
     f.name = "Fill"
     f.rotation_euler = (math.radians(72), 0, math.radians(-48))
-    f.data.size = 2.2
-    f.data.energy = 28
-    f.data.color = (0.55, 0.62, 0.85)
+    f.data.size = 2.6
+    f.data.energy = 55
+    f.data.color = (0.58, 0.76, 0.86)
 
     bpy.ops.object.light_add(type="AREA", location=(0.2, 1.7, 0.9))
     r = bpy.context.object
     r.name = "Rim"
     r.rotation_euler = (math.radians(70), 0, math.radians(180))
-    r.data.size = 0.9
-    r.data.energy = 55
-    r.data.color = (1.0, 0.78, 0.42)
+    r.data.size = 1.2
+    r.data.energy = 36
+    r.data.color = (1.0, 0.88, 0.72)
 
-    add_spot("SpotA", (0.15, -0.55, 1.85), (math.radians(18), 0, 0), 220, (1.0, 0.92, 0.75), math.radians(32), 0.45, 0.18)
-    add_spot("SpotB", (-0.35, 0.4, 1.75), (math.radians(28), 0, math.radians(-25)), 160, (1.0, 0.85, 0.58), math.radians(28), 0.4, 0.16)
+    add_spot("SpotA", (0.15, -0.55, 1.85), (math.radians(18), 0, 0), 90, (1.0, 0.96, 0.88), math.radians(40), 0.55, 0.22)
+    add_spot("SpotB", (-0.35, 0.4, 1.75), (math.radians(28), 0, math.radians(-25)), 55, (0.85, 0.92, 1.0), math.radians(36), 0.5, 0.2)
 
 
 def camera():
@@ -540,8 +540,8 @@ def world():
     w = bpy.context.scene.world
     w.use_nodes = True
     bg = w.node_tree.nodes["Background"]
-    bg.inputs["Color"].default_value = (0.004, 0.004, 0.004, 1)
-    bg.inputs["Strength"].default_value = 0.12
+    bg.inputs["Color"].default_value = (0.40, 0.54, 0.60, 1)
+    bg.inputs["Strength"].default_value = 0.42
 
 
 def render_settings():
@@ -565,8 +565,8 @@ def render_settings():
     sc.render.image_settings.quality = 92
     sc.render.film_transparent = False
     sc.view_settings.view_transform = "Filmic"
-    sc.view_settings.look = "Medium High Contrast"
-    sc.view_settings.exposure = 0.12
+    sc.view_settings.look = "Medium Contrast"
+    sc.view_settings.exposure = 0.02
     sc.view_settings.gamma = 1.0
     try:
         bpy.context.preferences.addons["cycles"].preferences.compute_device_type = "NONE"
