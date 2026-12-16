@@ -1,0 +1,115 @@
+@import "../../shared/css/base.css";
+@import "../../shared/css/pages.css";
+
+.marquee-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  margin-top: 36px;
+}
+@media (min-width: 880px) {
+  .marquee-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.marquee-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  min-height: 100%;
+}
+.marquee-card:hover,
+.marquee-card:focus-visible { border-color: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-card { transition: border-color 0.2s ease, transform 0.2s ease; }
+  .marquee-card:hover,
+  .marquee-card:focus-visible { transform: translateY(-3px); }
+}
+.marquee-card .photo-slot,
+.marquee-card .slot-fallback { min-height: 220px; }
+@media (min-width: 880px) {
+  .marquee-card .photo-slot,
+  .marquee-card .slot-fallback { min-height: 240px; }
+}
+.marquee-copy { padding: 18px 18px 22px; }
+.marquee-copy .kicker { margin-bottom: 6px; }
+.marquee-copy h2 { font-size: 26px; margin: 0 0 8px; }
+
+.timeline-wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 48px var(--pad) 80px;
+}
+
+.era-block { margin: 0 0 56px; }
+.era-block h2 {
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 18px;
+}
+
+.tl {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 22px;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+.tl-item {
+  position: relative;
+  padding: 0 0 28px 28px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.tl-item.is-in {
+  opacity: 1;
+  transform: none;
+}
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(196, 163, 90, 0.15);
+}
+.tl-item.is-marquee::before {
+  width: 13px;
+  height: 13px;
+  left: -31px;
+  top: 6px;
+  background: var(--gold-2);
+}
+.tl-year {
+  margin: 0 0 4px;
+  color: var(--gold);
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.tl-item h3 {
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+.tl-item p { margin: 0; color: var(--muted); max-width: 42em; }
+.tl-item .photo-slot {
+  margin-top: 16px;
+  max-width: 520px;
+}
+.tl-item.is-marquee h3 { color: var(--gold-2); }
+
+.note {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad) 48px;
+  color: var(--muted);
+  font-size: 14px;
+}

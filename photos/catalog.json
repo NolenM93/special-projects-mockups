@@ -528,6 +528,25 @@
     "source_file": "assets/candidates/lobby-curved-stair-2026__6cGX6MVdC7g__t020.jpg"
   },
   {
+    "slug": "lobby-stair",
+    "src_full": "photos/full/lobby-stair.webp",
+    "src_thumb": "photos/thumbs/lobby-stair.webp",
+    "width": 608,
+    "height": 670,
+    "group": "residential",
+    "room": "residential",
+    "caption": "Curved stair during ornamental plaster in a lobby volume.",
+    "video": "https://www.youtube.com/watch?v=6cGX6MVdC7g",
+    "video_title": "Curved stair lobby 2026",
+    "confidence": "A",
+    "role": [
+      "gallery",
+      "stairs"
+    ],
+    "blender": null,
+    "source_file": "assets/candidates/lobby-curved-stair-2026__6cGX6MVdC7g__t020.jpg"
+  },
+  {
     "slug": "rob-longboat",
     "src_full": "photos/full/rob-longboat.webp",
     "src_thumb": "photos/thumbs/rob-longboat.webp",

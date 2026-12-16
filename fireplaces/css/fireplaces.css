@@ -1,0 +1,70 @@
+@import "../../shared/css/base.css";
+@import "../../shared/css/pages.css";
+
+.sig-hero-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  margin-top: 36px;
+}
+@media (min-width: 900px) {
+  .sig-hero-grid { grid-template-columns: 1.1fr 0.9fr; align-items: stretch; }
+}
+.sig-hero-grid .photo-frame {
+  height: min(64vh, 680px);
+  overflow: hidden;
+}
+.sig-hero-grid .photo-frame img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.sig-hero-grid a[data-photo="ornamental-fireplace"] img { object-position: 50% 100%; }
+.sig-hero-grid a[data-photo="lobby-stair"] img { object-position: 18% 12%; }
+
+.chapter {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 96px) var(--pad) 0;
+}
+.chapter-head { max-width: 40em; margin-bottom: 28px; }
+
+.sig-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 800px) {
+  .sig-grid { grid-template-columns: 1fr 1fr; }
+}
+.sig-grid figure { margin: 0; }
+.sig-grid figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sig-grid .photo-frame,
+.sig-grid .photo-slot { min-height: 320px; }
+.sig-grid .slot-fallback { min-height: 320px; }
+.sig-grid a[data-photo="ornamental-fireplace"] img { object-fit: cover; object-position: 50% 80%; height: 100%; min-height: 320px; }
+.sig-grid a[data-photo="ornamental-volume"] img { object-fit: cover; object-position: 50% 70%; height: 100%; min-height: 320px; }
+.sig-grid a[data-photo="lobby-stair"] img { object-fit: cover; object-position: 20% 10%; height: 100%; min-height: 320px; }
+
+.pull {
+  max-width: var(--max);
+  margin: clamp(56px, 9vw, 100px) auto;
+  padding: 0 var(--pad);
+}
+.pull .quote { max-width: 18em; }
+
+.slots-row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 800px) {
+  .slots-row { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.yt-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }

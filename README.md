@@ -28,6 +28,8 @@ Then open `http://localhost:8080/`.
 | `/` | Chooser between the two mockups |
 | `/a/` | Direction A, flagship. Pre-rendered 3D miniature world (drag to rotate, click a room). Falls back to a still and a plain layout if WebGL2 is missing, after 15 seconds, with `?plain`, or if the user prefers reduced motion. |
 | `/b/` | Direction B. Flat black-and-gold editorial site. Also the "Classic site" link from A. |
+| `/history/` | Project timeline from Rob's published Our History page, with reserved photo slots for Atlantis, Apple HQ, and the Baseball Hall of Fame. |
+| `/fireplaces/` | Fireplaces and staircases as monumental signatures, using real SRQ Walls frames plus reserved artwork slots. |
 | `photos/` | Cropped WebP exports of Rob's photos |
 | `blender/` | Maquette source, build script, orbit renderer, frame packer |
 
@@ -47,6 +49,20 @@ Real drone fly-through footage is planned later. The mockups already have slots.
 | Direction A, Restoration gallery | `a/media/flythrough-restoration.mp4` |
 | Direction A, Luxury Residential gallery | `a/media/flythrough-residential.mp4` |
 | Direction A, Textures gallery | `a/media/flythrough-textures.mp4` |
+
+## History and fireplaces artwork slots
+
+Rob's project photography for the national marquee jobs and extra fireplace/stair frames is still coming. Until a real file is present, each slot shows a typographic texture placeholder (Rob's own plaster close-ups, not stock and not photos of those buildings). Drop a WebP in and the page swaps it in on the next load.
+
+| Slot | File to add |
+|---|---|
+| Atlantis Casino & Resort, Bahamas | `history/media/atlantis.webp` |
+| Apple HQ, Santa Clara | `history/media/apple.webp` |
+| BaseBall Hall of Fame, Cooperstown, NY | `history/media/cooperstown.webp` |
+| First construction job, 1972 | `history/media/first-job.webp` |
+| Fireplace artwork | `fireplaces/media/fireplace-01.webp`, `fireplace-02.webp` |
+| Staircase / railing artwork | `fireplaces/media/stair-01.webp`, `stair-02.webp` |
+| Tournament Players' Clubhouse @ Sawgrass | `fireplaces/media/sawgrass.webp` |
 
 ## Re-render the miniature (Direction A)
 
