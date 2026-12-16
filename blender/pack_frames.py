@@ -42,13 +42,25 @@ def pack_set(frames, dest_dir, prefix, first_name):
     return packs, f"media/{first_name}"
 
 
-def resize_mobile(src_frames, dest_dir, w=800, h=450):
+def resize_mobile(src_frames, dest_dir, w=1280, h=720, quality=80):
     dest_dir.mkdir(parents=True, exist_ok=True)
     out = []
     for f in src_frames:
         dest = dest_dir / f.name
         subprocess.check_call(
-            ["cwebp", "-quiet", "-q", "76", "-resize", str(w), str(h), str(f), "-o", str(dest)]
+            [
+                "cwebp",
+                "-quiet",
+                "-q",
+                str(quality),
+                "-sharp_yuv",
+                "-resize",
+                str(w),
+                str(h),
+                str(f),
+                "-o",
+                str(dest),
+            ]
         )
         out.append(dest)
     return out
@@ -76,7 +88,7 @@ def write_manifest(d_meta, m_meta, dest: Path):
         "m": {
             "w": m_meta["w"],
             "h": m_meta["h"],
-            "still": d_meta["still"],
+            "still": m_meta["still"],
             "packs": m_meta["packs"],
         },
     }
@@ -93,6 +105,9 @@ def main():
     p.add_argument("--src", default="/tmp/sp-render/d")
     p.add_argument("--track", default="/tmp/sp-render/track.json")
     p.add_argument("--skip-mobile", action="store_true")
+    p.add_argument("--mobile-width", type=int, default=1280)
+    p.add_argument("--mobile-height", type=int, default=720)
+    p.add_argument("--mobile-quality", type=int, default=80)
     args = p.parse_args()
 
     src = Path(args.src)
@@ -106,31 +121,35 @@ def main():
         shutil.rmtree(frames_dir)
     frames_dir.mkdir(parents=True)
 
-    d_packs, d_still = pack_set(frames, frames_dir, "d", "still-1280.webp")
-    # also copy a larger still alias
-    shutil.copy2(frames[0], A_MEDIA / "still-1280.webp")
+    d_packs, d_still = pack_set(frames, frames_dir, "d", "still-1920.webp")
+    shutil.copy2(frames[0], A_MEDIA / "still-1920.webp")
 
     from PIL import Image
 
     im = Image.open(frames[0])
     dw, dh = im.size
+    d_bytes = sum(sum(pack["len"]) for pack in d_packs)
+    print(f"  desktop {dw}x{dh}  {d_bytes/1024:.0f} KB total")
 
     if args.skip_mobile:
         m_frames = frames
         mw, mh = dw, dh
         m_packs = d_packs
+        m_still = d_still
     else:
         tmp_m = Path("/tmp/sp-render/m")
         if tmp_m.exists():
             shutil.rmtree(tmp_m)
-        mw, mh = 800, 450
-        m_frames = resize_mobile(frames, tmp_m, mw, mh)
+        mw, mh = args.mobile_width, args.mobile_height
+        m_frames = resize_mobile(frames, tmp_m, mw, mh, args.mobile_quality)
         print(f"packing {len(m_frames)} mobile frames")
-        m_packs, _ = pack_set(m_frames, frames_dir, "m", "still-800.webp")
+        m_packs, m_still = pack_set(m_frames, frames_dir, "m", "still-1280.webp")
+        m_bytes = sum(sum(pack["len"]) for pack in m_packs)
+        print(f"  mobile {mw}x{mh}  {m_bytes/1024:.0f} KB total")
 
     write_manifest(
-        {"w": dw, "h": dh, "still": "media/still-1280.webp", "packs": d_packs},
-        {"w": mw, "h": mh, "still": "media/still-1280.webp", "packs": m_packs},
+        {"w": dw, "h": dh, "still": d_still, "packs": d_packs},
+        {"w": mw, "h": mh, "still": m_still, "packs": m_packs},
         A_MEDIA / "manifest.js",
     )
 

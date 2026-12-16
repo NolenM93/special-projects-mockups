@@ -34,6 +34,10 @@ function boot() {
   const N = TRACK.n;
   const LAST = N - 1;
   const wrap = (p) => ((p % N) + N) % N;
+  const circDist = (a, b) => {
+    const d = Math.abs(wrap(a) - wrap(b));
+    return Math.min(d, N - d);
+  };
   const pairAt = (p) => {
     const q = wrap(p);
     const a = Math.floor(q);
@@ -43,11 +47,12 @@ function boot() {
   const SET = phone ? MANIFEST.m : MANIFEST.d;
   const FW = SET.w;
   const FH = SET.h;
-  const POOL = 10;
-  const AHEAD = phone ? 14 : 16;
-  const BEHIND = phone ? 5 : 7;
-  const MAXDEC = 3;
-  const MAXV = phone ? 80 : 100;
+  const POOL = phone ? 14 : 24;
+  const AHEAD = phone ? 16 : 28;
+  const BEHIND = phone ? 8 : 14;
+  const MAXDEC = phone ? 4 : 6;
+  const MAXV = phone ? 120 : 160;
+  const PACK_WORKERS = phone ? 2 : 3;
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -57,10 +62,12 @@ function boot() {
   const canvas = document.createElement("canvas");
   stage.appendChild(canvas);
   const gl = canvas.getContext("webgl2", {
-    alpha: true,
+    alpha: false,
     premultipliedAlpha: true,
     antialias: false,
     powerPreference: "high-performance",
+    desynchronized: true,
+    preserveDrawingBuffer: false,
   });
   if (!gl) throw new Error("no webgl2");
   canvas.addEventListener("webglcontextlost", (e) => {
@@ -101,7 +108,7 @@ function boot() {
         a = smoothstep(0.0, uFade, uv.y) * (1.0 - smoothstep(1.0 - uFade * 0.6, 1.0, uv.y));
         a *= smoothstep(0.0, 0.015, uv.x) * (1.0 - smoothstep(0.985, 1.0, uv.x));
       }
-      o = vec4(clamp(col, 0.0, 1.0) * a, a);
+      o = vec4(clamp(col, 0.0, 1.0) * a, 1.0);
     }`;
   function sh(type, src) {
     const s = gl.createShader(type);
@@ -161,6 +168,8 @@ function boot() {
   const decoding = new Set();
   let loadedMax = -1; // used by fully() / wrap once the whole orbit is in
   let packsDone = 0;
+  let uploadsThisFrame = 0;
+  const perf = { dragDt: [], uploads: 0, holds: 0, drawMs: [] };
   const progress = document.getElementById("progress");
 
   async function fget(u) {
@@ -201,14 +210,14 @@ function boot() {
         }
       }
     };
-    await Promise.all([worker(), worker()]);
+    await Promise.all(Array.from({ length: PACK_WORKERS }, () => worker()));
   }
   function manageBitmaps(center, dirn) {
     const c = Math.round(wrap(center));
     const behind = dirn >= 0 ? BEHIND : AHEAD;
     const ahead = dirn >= 0 ? AHEAD : BEHIND;
     const keep = new Set();
-    for (let d = -behind - 3; d <= ahead + 3; d++) keep.add(wrap(c + d));
+    for (let d = -behind - 4; d <= ahead + 4; d++) keep.add(wrap(c + d));
     for (let i = 0; i < N; i++) {
       if (bitmaps[i] && !keep.has(i)) {
         bitmaps[i].close();
@@ -221,14 +230,14 @@ function boot() {
       const i = wrap(c + d);
       if (blobs[i] && !bitmaps[i] && !decoding.has(i)) order.push(i);
     }
-    order.sort((a, b) => Math.min(Math.abs(a - c), N - Math.abs(a - c)) - Math.min(Math.abs(b - c), N - Math.abs(b - c)));
+    order.sort((a, b) => circDist(a, c) - circDist(b, c));
     for (const i of order) {
       if (decoding.size >= MAXDEC) break;
       decoding.add(i);
       createImageBitmap(blobs[i], { premultiplyAlpha: "none" })
         .then((bm) => {
           decoding.delete(i);
-          if (Math.abs(i - pos) > AHEAD + BEHIND + 6) bm.close();
+          if (circDist(i, pos) > AHEAD + BEHIND + 6) bm.close();
           else bitmaps[i] = bm;
           dirty = true;
         })
@@ -237,25 +246,49 @@ function boot() {
         });
     }
   }
-  function slotFor(i, keep) {
+  function slotFor(i, keep, force) {
+    i = wrap(i);
     let s = pool.find((x) => x.frame === i);
-    if (!s) {
-      s = null;
-      for (const x of pool) {
-        if (x.frame === keep) continue;
-        if (!s || x.used < s.used) s = x;
-      }
-      gl.bindTexture(gl.TEXTURE_2D, s.t);
-      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, bitmaps[i]);
-      s.frame = i;
+    if (s) {
+      s.used = ++useClock;
+      return s;
     }
+    if (!bitmaps[i]) return null;
+    const budget = dragging ? 1 : 2;
+    if (!force && uploadsThisFrame >= budget) return null;
+    s = null;
+    for (const x of pool) {
+      if (x.frame === keep) continue;
+      if (!s || x.used < s.used) s = x;
+    }
+    gl.bindTexture(gl.TEXTURE_2D, s.t);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, bitmaps[i]);
+    s.frame = i;
+    uploadsThisFrame++;
+    perf.uploads++;
     s.used = ++useClock;
     return s;
   }
-  const poolHas = (i) => pool.some((x) => x.frame === i);
+  const poolHas = (i) => pool.some((x) => x.frame === wrap(i));
+  const hasFrame = (i) => !!(bitmaps[wrap(i)] || poolHas(i));
   function showable(p) {
     const { a, b } = pairAt(p);
-    return (bitmaps[a] || poolHas(a)) && (bitmaps[b] || poolHas(b));
+    return hasFrame(a) || hasFrame(b);
+  }
+  function pickDrawable(p) {
+    const { a, b, f } = pairAt(p);
+    const blend = !dragging && Math.abs(vel) < 14 && f > 0.03 && f < 0.97;
+    if (blend && hasFrame(a) && hasFrame(b)) return { a, b, mix: f };
+    const prefer = f < 0.5 ? a : b;
+    const other = prefer === a ? b : a;
+    if (hasFrame(prefer)) return { a: prefer, b: prefer, mix: 0 };
+    if (hasFrame(other)) return { a: other, b: other, mix: 0 };
+    const c = Math.round(wrap(p));
+    for (let d = 1; d <= 10; d++) {
+      if (hasFrame(c + d)) return { a: wrap(c + d), b: wrap(c + d), mix: 0 };
+      if (hasFrame(c - d)) return { a: wrap(c - d), b: wrap(c - d), mix: 0 };
+    }
+    return null;
   }
 
   let stillTex = blank;
@@ -270,6 +303,16 @@ function boot() {
     bm.close();
     stillReady = true;
     dirty = true;
+    if (!phone && MANIFEST.stillHi && MANIFEST.stillHi !== SET.still) {
+      fetchBitmap(MANIFEST.stillHi)
+        .then((hi) => {
+          const t = texFromBitmap(hi);
+          hi.close();
+          stillTex = t;
+          dirty = true;
+        })
+        .catch(() => {});
+    }
   }
 
   let target = 0;
@@ -503,7 +546,8 @@ function boot() {
     const dx = e.clientX - lastX;
     // Drag right advances the orbit (into frames that load first). Wrap handles the other way.
     const k = (LAST * 1.15) / Math.max(W, 360);
-    target += dx * k;
+    const d = dx * k;
+    target += d;
     const dt = Math.max(1, now - lastT) / 1000;
     vel = lerp(vel, d / dt, 0.4);
     lastX = e.clientX;
@@ -581,19 +625,23 @@ function boot() {
   function render() {
     const e = effective();
     gl.viewport(0, 0, canvas.width, canvas.height);
-    let mix = 0;
-    const { a, b, f, q } = pairAt(pos);
+    const q = wrap(pos);
     const effStill = userActed ? 0 : sm * clamp(1 - q / 0.6, 0, 1);
+    let mix = 0;
+    let sharpF = 0;
     if (effStill < 0.999) {
-      if (!(bitmaps[a] || poolHas(a))) return false;
-      if (b !== a && !(bitmaps[b] || poolHas(b))) return false;
-      const sa = slotFor(a, b);
-      const sb = slotFor(b, a);
+      const pick = pickDrawable(pos);
+      if (!pick) return false;
+      const sa = slotFor(pick.a, pick.b, true);
+      if (!sa) return false;
+      const sb = pick.mix > 0.001 ? slotFor(pick.b, pick.a, true) : sa;
+      if (!sb) return false;
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, sa.t);
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, sb.t);
-      mix = f;
+      mix = pick.mix;
+      sharpF = dragging || Math.abs(vel) > 8 ? 0 : 0.22;
     } else {
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, blank);
@@ -605,8 +653,8 @@ function boot() {
     gl.uniform1f(U.uMix, mix);
     gl.uniform1f(U.uStillMix, effStill);
     gl.uniform1f(U.uFade, tall() ? 0.14 : 0);
-    gl.uniform1f(U.uSharpF, 0.28);
-    gl.uniform1f(U.uSharpS, 0.12);
+    gl.uniform1f(U.uSharpF, sharpF);
+    gl.uniform1f(U.uSharpS, 0.1);
     gl.uniform2f(U.uC, e.cx, e.cy);
     gl.uniform2f(U.uS, e.sx, e.sy);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -616,8 +664,14 @@ function boot() {
     W = innerWidth;
     H = innerHeight;
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    const cw = Math.round(W * dpr);
-    const ch = Math.round(H * dpr);
+    // Cap backing store so we do not upscale far past the texture, but keep CSS aspect.
+    let cw = Math.round(W * dpr);
+    let ch = Math.round(H * dpr);
+    const maxW = Math.round((FW / PADZ) * 1.2);
+    const maxH = Math.round((FH / PADZ) * 1.2);
+    const s = Math.min(1, maxW / Math.max(cw, 1), maxH / Math.max(ch, 1));
+    cw = Math.max(1, Math.round(cw * s));
+    ch = Math.max(1, Math.round(ch * s));
     if (canvas.width !== cw || canvas.height !== ch) {
       canvas.width = cw;
       canvas.height = ch;
@@ -646,48 +700,59 @@ function boot() {
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000);
+    const frameDtMs = now - last;
     last = now;
     frameNo++;
+    uploadsThisFrame = 0;
+    if (dragging) {
+      perf.dragDt.push(frameDtMs);
+      if (perf.dragDt.length > 240) perf.dragDt.shift();
+    }
     runTweens(now);
     if (!busy) {
       if (!dragging && Math.abs(vel) > 0.3) {
         target += vel * dt;
-        vel *= Math.exp(-dt * 3.4);
+        vel *= Math.exp(-dt * 4.2);
         touch();
       }
     }
     while (target - pos > N / 2) target -= N;
     while (pos - target > N / 2) target += N;
-    let delta = target - pos;
-    if (Math.abs(delta) > 0.002) {
-      delta *= damp(16, dt);
-      const mx = MAXV * dt;
-      delta = clamp(delta, -mx, mx);
-      let cand = pos + delta;
-      let ok = false;
-      for (const f of [1, 0.6, 0.3]) {
-        cand = pos + delta * f;
-        if (showable(cand)) {
-          ok = true;
-          break;
-        }
-      }
-      if (ok) {
-        pos = cand;
-        dirty = true;
-      }
-    } else if (pos !== target && showable(target)) {
+    if (dragging) {
       pos = target;
       dirty = true;
+    } else {
+      let delta = target - pos;
+      if (Math.abs(delta) > 0.002) {
+        delta *= damp(22, dt);
+        const mx = MAXV * dt;
+        delta = clamp(delta, -mx, mx);
+        let cand = pos + delta;
+        let ok = false;
+        for (const f of [1, 0.6, 0.3]) {
+          cand = pos + delta * f;
+          if (showable(cand)) {
+            ok = true;
+            break;
+          }
+        }
+        if (ok) {
+          pos = cand;
+          dirty = true;
+        } else perf.holds++;
+      } else if (pos !== target && showable(target)) {
+        pos = target;
+        dirty = true;
+      }
     }
     pos = wrap(pos);
     const dirn = vel !== 0 ? Math.sign(vel) : Math.sign(target - pos);
     manageBitmaps(pos, dirn || 1);
     const nxt = Math.round(pos) + (dirn || 1);
-    for (const k of [0, 1, 2, 3]) {
+    for (const k of [0, 1, 2, 3, 4]) {
       const i = wrap(nxt + (dirn || 1) * k);
       if (bitmaps[i] && !poolHas(i)) {
-        slotFor(i, Math.round(wrap(pos)));
+        slotFor(i, Math.round(wrap(pos)), false);
         break;
       }
     }
@@ -717,9 +782,12 @@ function boot() {
     const restOnly = !dragging && !tweens.length && Math.abs(pos - target) < 0.01 && sm >= 0.999;
     if (restOnly && (skip++ & 1)) return;
     if (dirty && stillReady) {
+      const t0 = performance.now();
       if (render()) {
-        updateLabels();
+        if (!dragging || frameNo % 2 === 0) updateLabels();
         dirty = false;
+        perf.drawMs.push(performance.now() - t0);
+        if (perf.drawMs.length > 120) perf.drawMs.shift();
         if (!ready) {
           ready = true;
           onReady();
@@ -730,8 +798,33 @@ function boot() {
   function onReady() {
     window.__islandReady = true;
     body.className = "island" + (smallMQ.matches ? " small-screen" : "") + (tall() ? " tall" : "");
-    loadPacks();
   }
+  function payloadBytes() {
+    return SET.packs.reduce((n, p) => n + p.len.reduce((a, b) => a + b, 0), 0);
+  }
+  window.__orbitStats = () => {
+    const dts = perf.dragDt;
+    const avg = dts.length ? dts.reduce((a, b) => a + b, 0) / dts.length : 0;
+    const draw = perf.drawMs;
+    const drawAvg = draw.length ? draw.reduce((a, b) => a + b, 0) / draw.length : 0;
+    return {
+      texture: [FW, FH],
+      canvas: [canvas.width, canvas.height],
+      css: [W, H],
+      dpr: devicePixelRatio || 1,
+      phone,
+      payloadBytes: payloadBytes(),
+      dragFrames: dts.length,
+      dragAvgMs: +avg.toFixed(2),
+      dragOver18ms: dts.filter((x) => x > 18).length,
+      fpsEst: avg ? +(1000 / avg).toFixed(1) : 0,
+      drawAvgMs: +drawAvg.toFixed(2),
+      uploads: perf.uploads,
+      holds: perf.holds,
+      decoded: bitmaps.filter(Boolean).length,
+      poolHot: pool.filter((x) => x.frame >= 0).length,
+    };
+  };
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       cancelAnimationFrame(raf);
@@ -772,6 +865,7 @@ function boot() {
   });
 
   resize();
+  loadPacks().catch((e) => console.warn(e));
   loadStill()
     .then(() => {
       dirty = true;
