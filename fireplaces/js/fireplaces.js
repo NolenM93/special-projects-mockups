@@ -21,6 +21,6 @@ document.querySelectorAll("[data-photo]").forEach((el) => {
     const slug = el.getAttribute("data-photo");
     const set = el.getAttribute("data-set") === "stair" ? STAIR : FIRE;
     const photos = set.includes(slug) ? set : [slug];
-    openLightbox(photos, slug, { rootRel: "../" });
+    openLightbox(photos, slug, { rootRel: "../", opener: el });
   });
 });

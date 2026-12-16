@@ -391,6 +391,17 @@ CATALOG = [
         role=["gallery"],
     ),
     item(
+        "assets/candidates/lobby-curved-stair-2026__6cGX6MVdC7g__t020.jpg",
+        "lobby-stair",
+        crop=(0.0, 0.34, 1.0, 0.96),
+        group="residential",
+        room="residential",
+        caption="Curved stair during ornamental plaster in a lobby volume.",
+        video=YT + "6cGX6MVdC7g",
+        video_title="Curved stair lobby 2026",
+        role=["gallery", "stairs"],
+    ),
+    item(
         "assets/candidates/longboat-condo-2017__diwl8ZqSLq8__t015.jpg",
         "rob-longboat",
         crop=None,

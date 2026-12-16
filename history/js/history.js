@@ -63,7 +63,7 @@ function render() {
         const mid = e.marquee ? ` id="${e.marquee}"` : "";
         const klass = e.marquee ? "tl-item is-marquee" : "tl-item";
         const body = e.body ? `<p>${esc(e.body)}</p>` : "";
-        return `<li class="${klass}"${mid}>
+        return `<li class="${klass}"${mid}${e.marquee ? ' tabindex="-1"' : ""}>
           <p class="tl-year">${esc(e.year)}</p>
           <h3>${esc(e.title)}</h3>
           ${body}
@@ -71,7 +71,7 @@ function render() {
         </li>`;
       })
       .join("");
-    return `<section class="era-block" id="${era.id}" data-era="${era.id}">
+    return `<section class="era-block" id="${era.id}" data-era="${era.id}" tabindex="-1">
       ${kicker}
       <h2>${esc(era.label)}</h2>
       <ol class="tl">${items}</ol>
@@ -103,17 +103,17 @@ function watchReveal() {
 function watchEras() {
   const links = [...eraNav.querySelectorAll("a")];
   const blocks = [...list.querySelectorAll(".era-block")];
-  if (!("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver(
-    (entries) => {
-      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!vis) return;
-      const id = vis.target.id;
-      links.forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === "#" + id));
-    },
-    { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.4] }
-  );
-  blocks.forEach((el) => io.observe(el));
+  function mark() {
+    const bar = eraNav.getBoundingClientRect().bottom;
+    let current = blocks[0];
+    for (const el of blocks) {
+      if (el.getBoundingClientRect().top <= bar + 12) current = el;
+    }
+    if (!current) return;
+    links.forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === "#" + current.id));
+  }
+  window.addEventListener("scroll", mark, { passive: true });
+  mark();
 }
 
 function pinHeader() {
@@ -132,23 +132,3 @@ pinHeader();
 watchReveal();
 watchEras();
 hydrateSlots();
-
-function jumpTo(id, block) {
-  const el = document.getElementById(id);
-  if (!el) return false;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block });
-  return true;
-}
-
-document.querySelectorAll("a[href^='#']").forEach((a) => {
-  a.addEventListener("click", (e) => {
-    const id = a.getAttribute("href").slice(1);
-    if (!id) return;
-    const block = a.closest("#marquees") ? "center" : "start";
-    if (jumpTo(id, block)) {
-      e.preventDefault();
-      history.replaceState(null, "", `#${id}`);
-    }
-  });
-});

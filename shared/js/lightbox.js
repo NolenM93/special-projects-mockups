@@ -6,13 +6,14 @@ export function photoSrc(slug, kind, rootRel) {
   return `${prefix}photos/${folder}/${slug}.webp`;
 }
 
-export function openLightbox(slugs, start, { rootRel = "../", video, videoLabel } = {}) {
+export function openLightbox(slugs, start, { rootRel = "../", video, videoLabel, opener } = {}) {
   closeLightbox();
   const i0 = Math.max(0, slugs.indexOf(start));
   const overlay = document.createElement("div");
   overlay.className = "lb";
   overlay.setAttribute("role", "dialog");
   overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "Photo gallery");
   overlay.innerHTML = `
     <button class="lb-close" type="button" aria-label="Close gallery">Close</button>
     <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
@@ -25,6 +26,7 @@ export function openLightbox(slugs, start, { rootRel = "../", video, videoLabel 
   `;
   document.body.appendChild(overlay);
   document.body.classList.add("lb-open");
+  overlay._opener = opener || document.activeElement;
   let idx = i0 < 0 ? 0 : i0;
   const img = overlay.querySelector(".lb-img");
   const cap = overlay.querySelector(".lb-cap");
@@ -47,10 +49,25 @@ export function openLightbox(slugs, start, { rootRel = "../", video, videoLabel 
     overlay.querySelector(".lb-next").hidden = slugs.length < 2;
   }
 
+  function focusables() {
+    return [...overlay.querySelectorAll("button:not([hidden]), a[href]")];
+  }
+
   function onKey(e) {
-    if (e.key === "Escape") closeLightbox();
+    if (e.key === "Escape") {
+      closeLightbox();
+      return;
+    }
     if (e.key === "ArrowRight") show(idx + 1);
     if (e.key === "ArrowLeft") show(idx - 1);
+    if (e.key === "Tab") {
+      const f = focusables();
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      if (e.shiftKey) f[(i <= 0 ? f.length : i) - 1].focus();
+      else f[(i + 1) % f.length].focus();
+    }
   }
   overlay.addEventListener("click", (e) => {
     if (e.target === overlay || e.target.classList.contains("lb-close")) closeLightbox();
@@ -72,16 +89,18 @@ export function openLightbox(slugs, start, { rootRel = "../", video, videoLabel 
 export function closeLightbox() {
   const overlay = document.querySelector(".lb");
   if (!overlay) return;
+  const opener = overlay._opener;
   document.removeEventListener("keydown", overlay._onKey);
   overlay.remove();
   document.body.classList.remove("lb-open");
+  if (opener && typeof opener.focus === "function" && document.contains(opener)) opener.focus();
 }
 
 export function bindGallery(root, slugs, opts = {}) {
   root.querySelectorAll("[data-photo]").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
-      openLightbox(slugs, el.getAttribute("data-photo"), opts);
+      openLightbox(slugs, el.getAttribute("data-photo"), { ...opts, opener: el });
     });
   });
 }
